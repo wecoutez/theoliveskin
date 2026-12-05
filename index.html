@@ -381,6 +381,7 @@ footer p,footer li,footer h4,footer .copyline{font-size:14px!important}
 .chk p{opacity:.92}
 .hero-meta span{display:none}
 main small,main .b2b-link,main .b2b-link span{font-size:var(--fs-b)!important}
+.b2b-link{flex-basis:100%;text-align:center;color:var(--ink-soft);text-underline-offset:4px;padding:6px 0}.b2b-link:hover{color:var(--ink)}
 /* story: big overlapping collage that fills the screen */
 .story .story-text{max-width:34em;margin:0 auto clamp(32px,4vw,56px);text-align:center;padding-top:0}
 .story .story-text .copy-p{margin-inline:auto}
@@ -484,7 +485,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
   addEventListener('pageshow',e=>{if(e.persisted)window.scrollTo(0,0);});}
 </script>
 <script src="analytics.js" defer></script>
-<script src="chat.js?v=202612051" defer></script>
+<script src="chat.js?v=202612052" defer></script>
 </head>
 <body>
 
@@ -542,7 +543,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
         <p class="tag">Olive Skin · Daily care oil</p>
         <h2 id="shop-h">Glow Drop</h2>
         <p class="sub" data-i18n="pdpSub">Nail &amp; body care oil · 15ml / 0.5 fl oz</p>
-        <p class="price">$18<small>USD</small></p>
+        <p class="price">$30<small>USD</small></p>
         <p class="lead" data-i18n="shopLead">Cold-pressed olive and avocado oils that sink in fast — never sit on top — softening dry nails, cuticles and elbows.</p>
         <div class="qty-row">
           <span data-i18n="qty">Quantity</span>
@@ -551,11 +552,12 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
             <output id="qty" aria-live="polite">1</output>
             <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
           </div>
-          <span class="total" id="total">$18.00</span>
+          <span class="total" id="total">$30.00</span>
         </div>
         <div class="buy">
           <a class="pill dark" id="buy-now" href="checkout.html?qty=1" data-i18n="buyNow">Buy now</a>
           <button type="button" class="pill" id="add-bag" data-i18n="addBag">Add to bag</button>
+          <a class="b2b-link" href="#mail" data-mail="wholesale"><span data-i18n="b2bLink">Wholesale inquiries for salons</span> <span aria-hidden="true">→</span></a>
         </div>
         <div class="acc">
           <details id="how">
@@ -707,7 +709,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
 
 <script>
 (function(){
-  var PRICE = 18;
+  var PRICE = 30;
   function mk(t){ return t.replace(/\[\[(.+?)\]\]/g, '$1'); }
   var I18N = {
     ko: {
@@ -745,7 +747,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       m1:"코스맥스의 네일 케어 전문 계열사.", m2:"글로벌 뷰티 브랜드와 같은 제조 기준.",
       m3v:"식물성 오일", m3:"콜드프레스 올리브 · 아보카도 오일 베이스.",
       m4v:"안전 결제", m4:"PayPal · 카드 결제",
-      footAbout:"나파 밸리에서 온 한 방울의 힐링.", sendMail:"이메일 보내기", wholesale:"도매 문의", checkout:"결제하기",
+      footAbout:"나파 밸리에서 온 한 방울의 힐링.", sendMail:"이메일 보내기", wholesale:"도매 문의", b2bLink:"네일샵·살롱 도매 문의", checkout:"결제하기",
       added:"장바구니에 담았어요", pause:"영상 일시정지", play:"영상 재생",
       altBottle:"글로우 드롭 병을 든 손", altLedge:"올리브 언덕이 내려다보이는 돌 위의 글로우 드롭",
       altPoster:"올리브 숲 속 글로우 드롭 캠페인 포스터", altPainting:"유화 속 그릇에 담긴 초록 올리브",
@@ -796,7 +798,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       m1:"COSMAXのネイルケア専門部門。", m2:"グローバルブランドと同じ基準で製造。",
       m3v:"植物オイル", m3:"コールドプレスのオリーブ・アボカドオイルがベース。",
       m4v:"安全なお支払い", m4:"PayPal · カード",
-      footAbout:"ナパ・ヴァレーから届く、一滴のヒーリング。", sendMail:"メールを送る", wholesale:"卸売のお問い合わせ", checkout:"お支払い",
+      footAbout:"ナパ・ヴァレーから届く、一滴のヒーリング。", sendMail:"メールを送る", wholesale:"卸売のお問い合わせ", b2bLink:"サロン向け卸売のお問い合わせ", checkout:"お支払い",
       added:"カートに追加しました", pause:"動画を一時停止", play:"動画を再生",
       altBottle:"Glow Dropのボトルを持つ手", altLedge:"オリーブの丘を見下ろす石の上のGlow Drop",
       altPoster:"オリーブの森のGlow Dropキャンペーンポスター", altPainting:"油絵に描かれた器の中の緑のオリーブ",

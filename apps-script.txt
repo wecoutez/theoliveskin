@@ -49,7 +49,7 @@ const VENDORS = {
 };
 const SETTING_SHEET = '설정';
 const SETTING_KEYS = ['goal', 'price', 'upfront', 'deadline', 'unitCost', 'retail', 'b2b1', 'b2b2', 'b2b3'];
-const SETTING_DEFAULTS = { goal: 3000, price: 7000, upfront: 6095000, deadline: '', unitCost: 2032, retail: 16000, b2b1: 7000, b2b2: 6000, b2b3: 5000 };
+const SETTING_DEFAULTS = { goal: 3000, price: 7000, upfront: 6095000, deadline: '', unitCost: 2032, retail: 30000, b2b1: 7000, b2b2: 6000, b2b3: 5000 };
 const MKT_SHEET = '마케팅';
 const MKT_CHUNK = 40000; // 시트 한 칸 글자 수 제한(5만) 아래로 나눠 저장
 
@@ -210,9 +210,8 @@ function setup() {
 }
 
 /* ================= 결제 ================= */
-const PRICE = 18;            // 한 병 가격 (USD)
+const PRICE = 30;            // 한 병 가격 (USD) — checkout.html 과 같게
 const MAX_QTY = 10;
-const FREE_SHIP_MIN = 30;    // 상품 금액이 $30 이상이면 배송비 무료
 const SKU = 'OS-GLOWDROP-15';
 const ORDER_SHEET = '온라인 주문';
 
@@ -230,11 +229,11 @@ function shipUSD(cc, qty) {
   else return null;
   return Math.ceil(krw * SHIP.margin / SHIP.fx);
 }
-// 실제로 받는 배송비: 무료배송 기준을 넘으면 0
+// 실제로 받는 배송비 (무료배송 없음)
 function shipFor(cc, qty) {
   const s = shipUSD(cc, qty);
   if (s === null) return null;
-  return qty * PRICE >= FREE_SHIP_MIN ? 0 : s;
+  return s;
 }
 function amountFor(cc, qty) {
   const ship = shipFor(cc, qty);
@@ -375,7 +374,7 @@ function logOrder(o, qty, amount) {
 
 /* ===== 국내 주문 (페이앱) ===== */
 const KR_SHEET = '국내 주문';
-const KR_PRICE = 16000;     // 한 병 가격 (원) — kr/checkout.html 과 같게
+const KR_PRICE = 30000;     // 한 병 가격 (원) — kr/checkout.html 과 같게
 const KR_MAX = 10;
 // 도매 (네일샵·살롱) — kr/checkout.html 과 같게
 const B2B = { unit: 7000, bulkUnit: 6000, bulkFrom: 50, step: 10, max: 500 };
@@ -397,6 +396,7 @@ const cell = v => { v = String(v == null ? '' : v).trim().slice(0, 200); return 
 // 주문서 저장 — 금액은 여기서 계산 (브라우저가 보낸 금액은 쓰지 않음)
 function krOrder(b) {
   const b2b = b.type === 'b2b';
+  if (b2b) return { ok: false, error: 'b2b_inquiry' };   // 도매는 '도매 문의'(이메일)로만 받음
   let qty = parseInt(b.qty, 10) || 0;
   if (b2b) { if (qty < B2B.step || qty > B2B.max || qty % B2B.step) return { ok: false, error: 'qty' }; }
   else qty = Math.max(1, Math.min(KR_MAX, qty || 1));
@@ -440,8 +440,8 @@ function payappFeedback(p) {
 /** 붙여 넣은 뒤 한 번 실행해 보기 — PayPal 연결과 배송비 계산 확인 (주문은 만들지 않음) */
 function test() {
   console.log('token ok:', !!ppToken());
-  console.log('US 1병', JSON.stringify(amountFor('US', 1)));   // 배송비 $8 → 합계 $26
-  console.log('US 2병', JSON.stringify(amountFor('US', 2)));   // 무료배송 → 합계 $36
+  console.log('US 1병', JSON.stringify(amountFor('US', 1)));   // $30 + 배송비 $8 → 합계 $38
+  console.log('US 2병', JSON.stringify(amountFor('US', 2)));   // $60 + 배송비 $10 → 합계 $70
 }
 
 /* ===== 관리자: 주문 · 업체 · 설정 한꺼번에 읽기 ===== */
@@ -487,7 +487,7 @@ function visitors() {
 }
 
 /* ===== 웹 앱 ===== */
-const SCRIPT_VERSION = '2026-12-05a';
+const SCRIPT_VERSION = '2026-12-05b';
 function doGet() { let sheet = ''; try { sheet = book().getName(); } catch (e) { sheet = ''; }
   return out({ ok: true, service: 'olive-skin', version: SCRIPT_VERSION, adminKey: !!prop('ADMIN_KEY'), sheet: sheet }); }
 const CHECKOUT_ACTIONS = ['create', 'patch', 'capture', 'krOrder'];
@@ -583,7 +583,7 @@ function test() {
   console.log('ADMIN_KEY 있음:', !!prop('ADMIN_KEY'));
   try { console.log('주문 시트:', book().getName()); } catch (e) { console.log('주문 시트 못 찾음:', e.message); }
   try { console.log('PayPal 연결:', !!ppToken()); } catch (e) { console.log('PayPal 연결 안 됨:', e.message); }
-  console.log('US 1병', JSON.stringify(amountFor('US', 1)));   // 배송비 $8 → 합계 $26
-  console.log('US 2병', JSON.stringify(amountFor('US', 2)));   // 무료배송 → 합계 $36
+  console.log('US 1병', JSON.stringify(amountFor('US', 1)));   // $30 + 배송비 $8 → 합계 $38
+  console.log('US 2병', JSON.stringify(amountFor('US', 2)));   // $60 + 배송비 $10 → 합계 $70
   const v = visitors(); console.log('방문자:', v.ok ? v.users + '명 · ' + v.rows.length + '개국' : v.error);
 }

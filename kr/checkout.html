@@ -105,10 +105,6 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);pad
 <main class="wrap">
   <div id="checkout">
     <h1>주문하기</h1>
-    <div class="seg" role="group" aria-label="구매 유형">
-      <button type="button" data-type="retail" aria-pressed="true">개인 구매</button>
-      <button type="button" data-type="b2b" aria-pressed="false">도매 구매 · 네일샵·살롱</button>
-    </div>
     <form class="grid" id="form" novalidate>
       <div>
         <fieldset class="b2b-only">
@@ -145,11 +141,11 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);pad
         </div>
         <p class="tier b2b-only" id="tier"></p>
         <dl class="lines">
-          <div><dt>병당 가격</dt><dd id="unit">16,000원</dd></div>
-          <div><dt>상품 금액</dt><dd id="subtotal">16,000원</dd></div>
+          <div><dt>병당 가격</dt><dd id="unit">30,000원</dd></div>
+          <div><dt>상품 금액</dt><dd id="subtotal">30,000원</dd></div>
           <div><dt>배송비</dt><dd>무료</dd></div>
         </dl>
-        <div class="total"><span>총 결제 금액</span><strong id="total">16,000원</strong></div>
+        <div class="total"><span>총 결제 금액</span><strong id="total">30,000원</strong></div>
 
         <label class="agree"><input type="checkbox" id="agree" required><span>주문 정보 확인 및 개인정보 수집·이용에 동의합니다. <em style="font-style:normal;color:var(--olive)">(필수)</em></span></label>
         <details class="terms"><summary>수집 내용 보기</summary>
@@ -185,7 +181,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);pad
   var ORDER_API = "https://script.google.com/macros/s/AKfycbxmSmlmpWncaSchQgttNbCoqv7g3kaGwrdwCcmeqUxUf2DQaEoI_VnuC5QMCdn7ee9Wsw/exec"; // checkout.html 과 같은 Apps Script
   var PAYAPP_USERID = 'krawn';
   var PAYAPP_SHOP = 'Olive Skin 올리브스킨';
-  var PRICE = 16000, MAX = 10;   // 개인 구매 — 금액은 Apps Script 가 다시 계산함, 같게 유지
+  var PRICE = 30000, MAX = 10;   // 개인 구매 — 금액은 Apps Script 가 다시 계산함, 같게 유지
   var B2B = { unit: 7000, bulkUnit: 6000, bulkFrom: 50, step: 10, max: 500 };  // 도매 — Apps Script 와 같게
   /* ================ */
   var $ = function(id){ return document.getElementById(id); };
@@ -198,7 +194,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);pad
     return;
   }
 
-  var type = params.get('type') === 'b2b' ? 'b2b' : 'retail';
+  var type = 'retail';   // 도매는 사이트 '도매 문의'(이메일)로만 받음
   var qty = parseInt(params.get('qty'), 10) || 0;
   function won(n){ return n.toLocaleString('ko-KR') + '원'; }
   function unit(){ return type === 'b2b' ? (qty >= B2B.bulkFrom ? B2B.bulkUnit : B2B.unit) : PRICE; }
