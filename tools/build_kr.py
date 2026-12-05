@@ -43,7 +43,7 @@ for attr, n in (("src", 17), ("data-src", 3), ("poster", 1)):
     rep(f' {attr}="images/', f' {attr}="../images/', n)
 
 rep('<script src="analytics.js" defer></script>', '<script src="../analytics.js" defer></script>')
-rep('<script src="chat.js?v=202611181" defer></script>', '<script src="../chat.js?v=202611181" defer></script>')
+rep('<script src="chat.js?v=202612051" defer></script>', '<script src="../chat.js?v=202612051" defer></script>')
 
 # 가격 · 구매 — 원화, 페이앱
 rep('<p class="price">$18<small>USD</small></p>', f'<p class="price">{PRICE_KRW}<small>원</small></p>')
@@ -58,7 +58,7 @@ rep("buy.href = 'checkout.html?qty=' + qty + '&lang=' + current;", "buy.href = '
 # 구매 버튼 → 한국어 주문서(kr/checkout.html) → 페이앱 결제
 rep('m4:"PayPal · 카드 결제"', 'm4:"페이앱 · 카드 · 계좌이체 · 간편결제"')
 # 푸터 '도매 문의' → 도매 결제 링크
-rep('<a href="mailto:hello@theoliveskin.com?subject=Wholesale" data-i18n="wholesale">Wholesale inquiries</a>',
+rep('<a href="#mail" data-mail="wholesale" data-i18n="wholesale">Wholesale inquiries</a>',
     '<a href="checkout.html?type=b2b" data-i18n="wholesale">Wholesale inquiries</a>')
 rep('wholesale:"도매 문의"', 'wholesale:"도매 주문 (네일샵·살롱)"')
 rep('<a href="checkout.html" data-i18n="checkout">Checkout</a>', '<a href="checkout.html" data-i18n="checkout">Checkout</a>')  # kr/checkout.html (한국어 주문서)
