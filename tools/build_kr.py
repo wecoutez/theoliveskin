@@ -8,7 +8,7 @@ index.html 을 고친 뒤 이 파일을 다시 실행하면 kr/ 도 같이 바�
 from pathlib import Path
 
 
-PRICE_WON = 16000
+PRICE_WON = 30000
 PRICE_KRW = f"{PRICE_WON:,}"
 SITE = "https://www.theoliveskin.com"
 
@@ -43,24 +43,19 @@ for attr, n in (("src", 17), ("data-src", 3), ("poster", 1)):
     rep(f' {attr}="images/', f' {attr}="../images/', n)
 
 rep('<script src="analytics.js" defer></script>', '<script src="../analytics.js" defer></script>')
-rep('<script src="chat.js?v=202612051" defer></script>', '<script src="../chat.js?v=202612051" defer></script>')
+rep('<script src="chat.js?v=202612052" defer></script>', '<script src="../chat.js?v=202612052" defer></script>')
 
 # 가격 · 구매 — 원화, 페이앱
-rep('<p class="price">$18<small>USD</small></p>', f'<p class="price">{PRICE_KRW}<small>원</small></p>')
+rep('<p class="price">$30<small>USD</small></p>', f'<p class="price">{PRICE_KRW}<small>원</small></p>')
 rep('announce:"전 세계 배송"', 'announce:"국내 배송 · 간편결제"')
-rep('<span class="total" id="total">$18.00</span>', f'<span class="total" id="total">{PRICE_KRW}원</span>')
+rep('<span class="total" id="total">$30.00</span>', f'<span class="total" id="total">{PRICE_KRW}원</span>')
 rep("tEl.textContent = '$' + (qty*PRICE).toFixed(2);", "tEl.textContent = (qty*PRICE_WON).toLocaleString('ko-KR') + '원';")
 rep('<button type="button" class="pill" id="add-bag" data-i18n="addBag">Add to bag</button>',
-    '<button type="button" class="pill" id="add-bag" data-i18n="addBag" style="display:none">Add to bag</button>'
-    '\n          <a class="b2b-link" href="checkout.html?type=b2b">네일샵·살롱 도매 구매 <span aria-hidden="true">→</span></a>'
-    '\n          <style>.b2b-link{flex-basis:100%;text-align:center;font-size:15px;color:var(--ink-soft);text-underline-offset:4px;padding:6px 0}.b2b-link:hover{color:var(--ink)}</style>')
+    '<button type="button" class="pill" id="add-bag" data-i18n="addBag" style="display:none">Add to bag</button>')
 rep("buy.href = 'checkout.html?qty=' + qty + '&lang=' + current;", "buy.href = 'checkout.html?qty=' + qty;")
 # 구매 버튼 → 한국어 주문서(kr/checkout.html) → 페이앱 결제
 rep('m4:"PayPal · 카드 결제"', 'm4:"페이앱 · 카드 · 계좌이체 · 간편결제"')
-# 푸터 '도매 문의' → 도매 결제 링크
-rep('<a href="#mail" data-mail="wholesale" data-i18n="wholesale">Wholesale inquiries</a>',
-    '<a href="checkout.html?type=b2b" data-i18n="wholesale">Wholesale inquiries</a>')
-rep('wholesale:"도매 문의"', 'wholesale:"도매 주문 (네일샵·살롱)"')
+# 도매는 문의로만 받음 (푸터 · 구매 버튼 아래 링크 → 이메일 보내기 칸)
 rep('<a href="checkout.html" data-i18n="checkout">Checkout</a>', '<a href="checkout.html" data-i18n="checkout">Checkout</a>')  # kr/checkout.html (한국어 주문서)
 rep("var current = 'en';", f"var current = 'en', PRICE_WON = {PRICE_WON};")
 

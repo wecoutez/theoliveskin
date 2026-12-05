@@ -21,8 +21,8 @@
       q: { en: 'How much is it?', ko: '가격이 얼마예요?', ja: '価格はいくらですか？' },
       k: ['price', 'cost', 'how much', '가격', '얼마', '금액', '価格', '値段', 'いくら'],
       a: KR_SITE
-        ? { ko: 'Glow Drop 15ml 한 병 <b>16,000원</b>이고, <b>배송비는 무료</b>예요.', en: 'Glow Drop 15ml is <b>₩16,000</b> with <b>free shipping</b> in Korea.', ja: 'Glow Drop 15mlは<b>16,000ウォン</b>、韓国内は<b>送料無料</b>です。' }
-        : { en: 'Glow Drop 15ml is <b>$18 USD</b>. Shipping depends on your country and quantity, and it is <b>free on orders of $30+</b> (two bottles or more).', ko: 'Glow Drop 15ml 한 병 <b>$18</b>이에요. 배송비는 나라와 수량에 따라 정해지고, <b>$30 이상</b>(두 병부터) 주문하면 무료예요.', ja: 'Glow Drop 15mlは<b>18ドル</b>です。送料は国と数量で決まり、<b>30ドル以上</b>（2本から）で無料です。' },
+        ? { ko: 'Glow Drop 15ml 한 병 <b>30,000원</b>이고, <b>배송비는 무료</b>예요.', en: 'Glow Drop 15ml is <b>₩30,000</b> with <b>free shipping</b> in Korea.', ja: 'Glow Drop 15mlは<b>30,000ウォン</b>、韓国内は<b>送料無料</b>です。' }
+        : { en: 'Glow Drop 15ml is <b>$30 USD</b>. Shipping is added at checkout and depends on your country and quantity.', ko: 'Glow Drop 15ml 한 병 <b>$30</b>이에요. 배송비는 결제할 때 나라와 수량에 따라 더해져요.', ja: 'Glow Drop 15mlは<b>30ドル</b>です。送料はお支払い時に国と数量に応じて加算されます。' },
       go: '#shop' },
     { id: 'how',
       q: { en: 'How do I use it?', ko: '어떻게 써요?', ja: '使い方は？' },
@@ -51,10 +51,8 @@
     { id: 'wholesale',
       q: { en: 'Do you sell wholesale?', ko: '네일샵 도매도 돼요?', ja: '卸売はできますか？' },
       k: ['wholesale', 'salon', 'bulk', 'b2b', '도매', '네일샵', '살롱', '대량', '卸', 'サロン'],
-      a: KR_SITE
-        ? { ko: '네. 네일샵 · 살롱은 <b>10병 단위</b>로 한 병 <b>7,000원</b>, <b>50병 이상</b>이면 한 병 <b>6,000원</b>이에요.', en: 'Yes. Salons order in sets of 10: ₩7,000 a bottle, or ₩6,000 from 50 bottles.', ja: 'はい。サロン向けは10本単位で1本7,000ウォン、50本以上は1本6,000ウォンです。' }
-        : { en: 'Yes. Leave your salon name and contact below and we will send wholesale details.', ko: '네. 아래 "상담 남기기"에 샵 이름과 연락처를 남겨 주시면 도매 안내를 보내 드려요.', ja: 'はい。下の「相談を残す」にサロン名と連絡先をお書きください。卸売のご案内をお送りします。' },
-      go: KR_SITE ? 'checkout.html?type=b2b' : '' },
+      a: { en: 'Yes. Send us a wholesale inquiry with your salon name and quantity, and we will email you the details.', ko: '네. "도매 문의"로 샵 이름과 수량을 보내 주시면 도매 안내를 이메일로 보내 드려요.', ja: 'はい。「卸売のお問い合わせ」からサロン名と数量をお送りください。詳細をメールでご案内します。' },
+      go: '#mail-wholesale', goT: { en: 'Wholesale inquiry', ko: '도매 문의하기', ja: '卸売のお問い合わせ' } },
     { id: 'maker',
       q: { en: 'Who makes it?', ko: '누가 만들어요?', ja: '製造元は？' },
       k: ['maker', 'made', 'cosmax', 'factory', '제조', '만들', '코스맥스', '製造', 'コスマックス'],
@@ -160,7 +158,7 @@
     x = x || match(q);
     setTimeout(function () {
       if (x) {
-        var more = x.go ? '<br><a class="osc-go" href="' + x.go + '">' + L(T.more) + ' →</a>' : '';
+        var more = x.go ? '<br><a class="osc-go" href="' + x.go + '">' + L(x.goT || T.more) + ' →</a>' : '';
         add('bot', L(x.a) + more);
         add('bot osc-next', L(T.next));
         chips();
@@ -226,7 +224,10 @@
     if (!a) return;
     e.preventDefault(); openMail(a.getAttribute('data-mail'));
   });
-  function fromHash() { if (location.hash === '#mail') { history.replaceState(null, '', location.pathname + location.search); openMail(''); } }
+  function fromHash() {
+    var m = /^#mail(?:-(\w+))?$/.exec(location.hash);
+    if (m) { history.replaceState(null, '', location.pathname + location.search); openMail(m[1] || ''); }
+  }
   window.addEventListener('hashchange', fromHash);
 
   build();
