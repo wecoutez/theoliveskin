@@ -1,14 +1,15 @@
 /* =====================================================================
    Olive Skin · 상담 챗봇 (워크 지니어스 챗봇과 같은 방식)
    정해진 답변만 보여 줘요 (AI 아님). 답변은 아래 QA 에서 고치면 됩니다.
-   "상담 남기기"에 적은 질문 · 연락처는 Apps Script 로 보내져 구글 시트 '상담' 탭에 쌓여요.
+   "상담 남기기" · "이메일 보내기"에 적은 내용은 Apps Script 로 보내져 구글 시트 '상담' 탭에 쌓이고,
+   Apps Script 의 NOTIFY_EMAIL(지메일)로 메일이 가요. 사이트에는 이메일 주소를 보여 주지 않아요.
+   푸터의 data-mail 링크나 주소 끝 #mail 로 들어오면 이메일 보내기 칸이 바로 열려요.
    카카오톡 채널이 생기면 KAKAO 에 1:1 채팅 링크(https://pf.kakao.com/_xxxxx/chat)를 넣으면
    한국어 페이지에 "카카오톡으로 상담하기" 버튼이 보여요.
    ===================================================================== */
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbxmSmlmpWncaSchQgttNbCoqv7g3kaGwrdwCcmeqUxUf2DQaEoI_VnuC5QMCdn7ee9Wsw/exec'; // checkout.html 의 ORDER_API 와 같음
   var KAKAO = '';                       // 카카오톡 채널 1:1 채팅 링크 (비워 두면 안 보임)
-  var EMAIL = 'hello@theoliveskin.com';
 
   function lang() { var l = document.documentElement.lang; return l === 'ko' || l === 'ja' ? l : 'en'; }
   function L(o) { return o[lang()] || o.en; }
@@ -69,13 +70,17 @@
     more: { en: 'See it on the page', ko: '페이지에서 보기', ja: 'ページで見る' },
     leave: { en: 'Leave a message', ko: '상담 남기기', ja: '相談を残す' },
     kakao: { en: 'Chat on KakaoTalk', ko: '카카오톡으로 상담하기', ja: 'カカオトークで相談' },
-    mail: { en: 'Email us', ko: '이메일 보내기', ja: 'メールする' },
+    mail: { en: 'Send email', ko: '이메일 보내기', ja: 'メールを送る' },
+    mailHi: { en: 'Write your message and email address. It comes straight to our inbox, and we reply by email.', ko: '내용과 답장 받을 이메일을 적어 주세요. 바로 저희 메일함으로 들어가고, 이메일로 답해 드릴게요.', ja: '内容と返信先のメールアドレスをご記入ください。そのまま私たちのメールに届き、メールでお返事します。' },
+    mailWs: { en: 'Wholesale inquiry: salon name, quantity and anything else you would like to know.', ko: '도매 문의: 샵 이름, 수량, 궁금한 점을 적어 주세요.', ja: '卸売のお問い合わせ：サロン名、数量、ご質問をお書きください。' },
+    formM: { en: 'Message', ko: '내용', ja: '内容' },
+    formE: { en: 'Your email', ko: '답장 받을 이메일', ja: '返信先メール' },
     unknown: { en: "We don't have a ready answer for that. Leave your email or phone and we will reply personally.", ko: '그 질문은 바로 답하기 어려워요. 연락처를 남겨 주시면 담당자가 직접 답해 드릴게요.', ja: 'その質問にはすぐにお答えできません。連絡先を残していただければ担当者から直接ご連絡します。' },
     formQ: { en: 'Your question', ko: '문의 내용', ja: 'ご相談内容' },
     formC: { en: 'Email or phone', ko: '휴대폰 번호 또는 이메일', ja: 'メールまたは電話番号' },
     send: { en: 'Send', ko: '보내기', ja: '送信' },
     sent: { en: 'Thanks! We got your message and will reply soon.', ko: '접수됐어요! 확인하는 대로 남겨 주신 연락처로 답해 드릴게요.', ja: '受け付けました。確認しだい、ご連絡先へお返事します。' },
-    fail: { en: "Couldn't send it. Please email us instead.", ko: '전송이 안 됐어요. 이메일로 보내 주세요.', ja: '送信できませんでした。メールでお送りください。' },
+    fail: { en: "Couldn't send it. Please try again in a moment.", ko: '전송이 안 됐어요. 잠시 후 다시 보내 주세요.', ja: '送信できませんでした。少し時間をおいて再度お試しください。' },
     needC: { en: 'Please add an email or phone so we can reply.', ko: '답을 드릴 연락처를 적어 주세요.', ja: 'ご返信先の連絡先をご記入ください。' },
     type: { en: 'Type a question', ko: '궁금한 걸 적어 주세요', ja: '質問を入力' },
     close: { en: 'Close', ko: '닫기', ja: '閉じる' }
@@ -125,6 +130,7 @@
     var leave = document.createElement('button'); leave.type = 'button'; leave.className = 'osc-human'; leave.textContent = L(T.leave);
     leave.onclick = function () { clearChips(); contactForm(''); };
     w.appendChild(leave);
+    mailButton(w);
     if (KAKAO && lang() === 'ko') {
       var k = document.createElement('a'); k.className = 'osc-human kk'; k.href = KAKAO; k.target = '_blank'; k.rel = 'noopener';
       k.innerHTML = ICON.kk + L(T.kakao); w.appendChild(k);
@@ -137,6 +143,11 @@
       b.onclick = function () { ask(L(x.q), x); }; w.appendChild(b);
     });
     humanButtons(w);
+  }
+  function mailButton(w) {
+    var m = document.createElement('button'); m.type = 'button'; m.className = 'osc-human ghost'; m.textContent = L(T.mail);
+    m.onclick = function () { clearChips(); contactForm('', 'email'); };
+    w.appendChild(m);
   }
   function match(q) {
     var s = q.toLowerCase(), best = null, n = 0;
@@ -161,14 +172,15 @@
     }, 260);
   }
 
-  /* 1:1 상담 남기기 — Apps Script 'chat' 으로 보내 구글 시트 '상담' 탭에 저장 */
-  function contactForm(q) {
+  /* 1:1 상담 남기기 / 이메일 보내기 — Apps Script 'chat' 으로 보내 '상담' 탭에 저장 + 지메일로 알림 */
+  function contactForm(q, kind, subject) {
+    var mail = kind === 'email';
+    if (mail) add('bot', L(subject === 'wholesale' ? T.mailWs : T.mailHi));
     var f = document.createElement('form'); f.className = 'osc-m bot osc-form';
     f.innerHTML =
-      '<label>' + L(T.formQ) + '<textarea name="q" rows="3" maxlength="600" required>' + esc(q) + '</textarea></label>' +
-      '<label>' + L(T.formC) + '<input name="c" maxlength="120" autocomplete="email" required></label>' +
-      '<div class="osc-row"><button type="submit" class="osc-human">' + L(T.send) + '</button>' +
-      '<a class="osc-mail" href="mailto:' + EMAIL + '">' + L(T.mail) + '</a></div>';
+      '<label>' + L(mail ? T.formM : T.formQ) + '<textarea name="q" rows="' + (mail ? 5 : 3) + '" maxlength="' + (mail ? 2000 : 600) + '" required>' + esc(q) + '</textarea></label>' +
+      '<label>' + L(mail ? T.formE : T.formC) + '<input name="c" maxlength="120" autocomplete="email"' + (mail ? ' type="email" inputmode="email"' : '') + ' required></label>' +
+      '<div class="osc-row"><button type="submit" class="osc-human">' + L(T.send) + '</button></div>';
     log.appendChild(f);
     log.scrollTop = log.scrollHeight;
     f.onsubmit = function (e) {
@@ -177,13 +189,13 @@
       if (!question) return;
       if (!contact) { f.c.focus(); f.c.setCustomValidity(L(T.needC)); f.c.reportValidity(); return; }
       var btn = f.querySelector('button'); btn.disabled = true;
-      var body = JSON.stringify({ action: 'chat', question: question, contact: contact, lang: lang(), page: location.href });
+      var body = JSON.stringify({ action: 'chat', kind: mail ? 'email' : 'chat', subject: subject || '', question: question, contact: contact, lang: lang(), page: location.href });
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
         .then(function (r) { return r.json(); })
         .then(function (r) { if (!r || !r.ok) throw new Error('fail'); f.remove(); add('bot', L(T.sent)); chips(); log.scrollTop = log.scrollHeight; })
         .catch(function () {
           btn.disabled = false;
-          add('bot', L(T.fail) + '<br><a class="osc-go" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Olive Skin') + '&body=' + encodeURIComponent(question + '\n\n' + contact) + '">' + EMAIL + '</a>');
+          add('bot', L(T.fail));
           log.scrollTop = log.scrollHeight;
         });
     };
@@ -200,5 +212,23 @@
   /* 언어(EN/JA) 를 바꾸면 버튼 글씨도 바꿈 */
   new MutationObserver(function () { if (panel.hidden && lastLang !== lang()) build(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
+  /* 이메일 보내기: 푸터 링크(data-mail) · 주소 끝 #mail */
+  function openMail(subject) {
+    open(true);
+    clearChips();
+    contactForm('', 'email', subject || '');
+    var t = log.querySelector('.osc-form:last-of-type textarea');
+    if (t && window.matchMedia('(min-width:681px)').matches) t.focus();
+  }
+  window.oliveMail = openMail;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-mail]');
+    if (!a) return;
+    e.preventDefault(); openMail(a.getAttribute('data-mail'));
+  });
+  function fromHash() { if (location.hash === '#mail') { history.replaceState(null, '', location.pathname + location.search); openMail(''); } }
+  window.addEventListener('hashchange', fromHash);
+
   build();
+  fromHash();
 })();

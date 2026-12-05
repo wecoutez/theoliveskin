@@ -5,7 +5,8 @@
  *   · 관리자 페이지(/admin): 주문 · 설정 · 제작 업체 · 마케팅 탭 · 방문자(나라별)
  *   · 영어 결제(checkout.html): PayPal 주문 만들기 · 확정 · 배송 국가 변경 → '온라인 주문' 시트
  *   · 한국어 주문서(kr/checkout.html): 주문서 저장 → 페이앱 결제 알림 → '국내 주문' 시트
- *   · 사이트 상담 챗봇(chat.js): '상담 남기기' 질문 · 연락처 → '상담' 시트 (+ NOTIFY_EMAIL 로 알림 메일)
+ *   · 사이트 상담 챗봇(chat.js): '상담 남기기' · '이메일 보내기' → '상담' 시트 + NOTIFY_EMAIL(지메일)로 메일
+ *     (이메일 보내기는 '답장'을 누르면 바로 손님 이메일로 답장이 가요)
  *
  * [업데이트 방법] — 관리자용·결제용 프로젝트가 따로 있으면 두 곳 모두 이 파일로 바꿔도 됨
  * 1) 구글 시트 → 확장 프로그램 → Apps Script
@@ -24,7 +25,7 @@ const SETUP = {
   PAYPAL_SECRET: '',      // PayPal 개발자 사이트 → Apps & Credentials → Live 앱 → Secret
   GA4_PROPERTY_ID: '',    // Google Analytics → 관리(톱니바퀴) → 속성 세부정보 → 속성 ID (숫자)
   PAYAPP_LINKVAL: '',     // (선택) 페이앱 판매자 관리자 → 설정 → 연동정보 → 연동 VALUE
-  NOTIFY_EMAIL: '',       // (선택) 챗봇 상담이 들어오면 알림 받을 이메일 — 비워 두면 시트에만 저장
+  NOTIFY_EMAIL: '',       // 사이트 '이메일 보내기' · 상담이 도착할 메일 — 비워 두면 기본 지메일(아래 DEFAULT_NOTIFY)로 가요
   SHEET_ID: ''            // 주문이 쌓이는 구글 시트 주소(https://docs.google.com/spreadsheets/d/…) 통째로 붙여 넣어도 됨
                           //  — 시트의 '확장 프로그램 → Apps Script' 에서 연 프로젝트면 비워 둬도 됨
 };
@@ -486,13 +487,15 @@ function visitors() {
 }
 
 /* ===== 웹 앱 ===== */
-const SCRIPT_VERSION = '2026-11-18c';
+const SCRIPT_VERSION = '2026-12-05a';
 function doGet() { let sheet = ''; try { sheet = book().getName(); } catch (e) { sheet = ''; }
   return out({ ok: true, service: 'olive-skin', version: SCRIPT_VERSION, adminKey: !!prop('ADMIN_KEY'), sheet: sheet }); }
 const CHECKOUT_ACTIONS = ['create', 'patch', 'capture', 'krOrder'];
 
 /* ===== 상담 챗봇 (chat.js) — '상담 남기기' 로 들어온 질문을 '상담' 시트에 저장 ===== */
 const CHAT_SHEET = '상담';
+// 사이트 문의가 도착하는 기본 메일 (사이트 화면에는 안 보이게 나눠 적음)
+const DEFAULT_NOTIFY = ['wecoutez', 'gmail.com'].join('@');
 const CHAT_HEAD = ['받은 시각', '문의 내용', '연락처', '언어', '페이지', '진행 상태', '메모'];
 function chatSave(b) {
   const q = String(b.question || '').trim(), c = String(b.contact || '').trim();
@@ -506,12 +509,15 @@ function chatSave(b) {
   if (!sh) { sh = ss.insertSheet(CHAT_SHEET); sh.setFrozenRows(1); sh.getRange('C:C').setNumberFormat('@'); }
   sh.getRange(1, 1, 1, CHAT_HEAD.length).setValues([CHAT_HEAD]).setFontWeight('bold');
   const at = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
-  sh.appendRow([at, cell(q.slice(0, 600)), cell(c), cell(b.lang), cell(b.page), '새 상담', '']);
-  const to = prop('NOTIFY_EMAIL');
-  if (to) {
-    try { MailApp.sendEmail(to, '[Olive Skin] 새 상담 · ' + c, q + '\n\n연락처: ' + c + '\n언어: ' + (b.lang || '') + '\n페이지: ' + (b.page || '') + '\n받은 시각: ' + at); }
-    catch (x) { console.error('알림 메일 실패', x); }
-  }
+  sh.appendRow([at, cell((b.subject === 'wholesale' ? '[도매] ' : b.kind === 'email' ? '[이메일] ' : '') + q.slice(0, 2000)), cell(c), cell(b.lang), cell(b.page), '새 상담', '']);
+  const to = prop('NOTIFY_EMAIL') || DEFAULT_NOTIFY;
+  const isMail = b.kind === 'email', ws = b.subject === 'wholesale';
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+  const title = '[Olive Skin] ' + (ws ? '도매 문의' : isMail ? '이메일 문의' : '새 상담') + ' · ' + c;
+  const text = q + '\n\n────────\n' + (isEmail ? '답장하면 손님 이메일(' + c + ')로 바로 가요.\n' : '연락처: ' + c + '\n') +
+    '언어: ' + (b.lang || '') + '\n페이지: ' + (b.page || '') + '\n받은 시각: ' + at;
+  try { MailApp.sendEmail(isEmail ? { to: to, subject: title, body: text, replyTo: c, name: 'Olive Skin 사이트' } : { to: to, subject: title, body: text, name: 'Olive Skin 사이트' }); }
+  catch (x) { console.error('알림 메일 실패', x); }
   return { ok: true };
 }
 function doPost(e) {

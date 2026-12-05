@@ -460,6 +460,7 @@ html:lang(en) main .pill{text-transform:none;letter-spacing:.02em}
 .osc-chips button:hover{border-color:var(--olive)}
 .osc-chips .osc-human,.osc-human{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;border:0;border-radius:999px;padding:7px 14px;background:var(--olive)!important;color:#fff!important;text-decoration:none;cursor:pointer}
 .osc-human.kk{background:#FEE500!important;color:#191919!important}
+.osc-chips .osc-human.ghost,.osc-human.ghost{background:var(--white)!important;color:var(--olive)!important;box-shadow:inset 0 0 0 1px var(--olive)}
 .osc-form{display:flex;flex-direction:column;gap:10px;width:88%}
 .osc-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-soft)}
 .osc-form textarea,.osc-form input{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;resize:vertical;background:var(--white)}
@@ -483,7 +484,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
   addEventListener('pageshow',e=>{if(e.persisted)window.scrollTo(0,0);});}
 </script>
 <script src="analytics.js" defer></script>
-<script src="chat.js?v=202611181" defer></script>
+<script src="chat.js?v=202612051" defer></script>
 </head>
 <body>
 
@@ -692,8 +693,8 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:hello@theoliveskin.com">hello@theoliveskin.com</a></li>
-          <li><a href="mailto:hello@theoliveskin.com?subject=Wholesale" data-i18n="wholesale">Wholesale inquiries</a></li>
+          <li><a href="#mail" data-mail="" data-i18n="sendMail">Send email</a></li>
+          <li><a href="#mail" data-mail="wholesale" data-i18n="wholesale">Wholesale inquiries</a></li>
           <li><a href="checkout.html" data-i18n="checkout">Checkout</a></li>
         </ul>
       </div>
@@ -744,7 +745,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       m1:"코스맥스의 네일 케어 전문 계열사.", m2:"글로벌 뷰티 브랜드와 같은 제조 기준.",
       m3v:"식물성 오일", m3:"콜드프레스 올리브 · 아보카도 오일 베이스.",
       m4v:"안전 결제", m4:"PayPal · 카드 결제",
-      footAbout:"나파 밸리에서 온 한 방울의 힐링.", wholesale:"도매 문의", checkout:"결제하기",
+      footAbout:"나파 밸리에서 온 한 방울의 힐링.", sendMail:"이메일 보내기", wholesale:"도매 문의", checkout:"결제하기",
       added:"장바구니에 담았어요", pause:"영상 일시정지", play:"영상 재생",
       altBottle:"글로우 드롭 병을 든 손", altLedge:"올리브 언덕이 내려다보이는 돌 위의 글로우 드롭",
       altPoster:"올리브 숲 속 글로우 드롭 캠페인 포스터", altPainting:"유화 속 그릇에 담긴 초록 올리브",
@@ -795,7 +796,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       m1:"COSMAXのネイルケア専門部門。", m2:"グローバルブランドと同じ基準で製造。",
       m3v:"植物オイル", m3:"コールドプレスのオリーブ・アボカドオイルがベース。",
       m4v:"安全なお支払い", m4:"PayPal · カード",
-      footAbout:"ナパ・ヴァレーから届く、一滴のヒーリング。", wholesale:"卸売のお問い合わせ", checkout:"お支払い",
+      footAbout:"ナパ・ヴァレーから届く、一滴のヒーリング。", sendMail:"メールを送る", wholesale:"卸売のお問い合わせ", checkout:"お支払い",
       added:"カートに追加しました", pause:"動画を一時停止", play:"動画を再生",
       altBottle:"Glow Dropのボトルを持つ手", altLedge:"オリーブの丘を見下ろす石の上のGlow Drop",
       altPoster:"オリーブの森のGlow Dropキャンペーンポスター", altPainting:"油絵に描かれた器の中の緑のオリーブ",
