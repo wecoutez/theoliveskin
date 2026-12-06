@@ -641,6 +641,10 @@ tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashe
 @media (min-width:641px){.leads-t td:first-child{min-width:280px}.leads-t td:nth-child(2),.leads-t td:nth-child(4){white-space:nowrap}.leads-t .lead-memo{max-width:230px}}
 @media (max-width:640px){.leads-t,.leads-t tbody{display:block;min-width:0}.leads-t thead{display:none}.leads-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid #F2F1EB}.leads-t tr:last-child{border-bottom:0}.leads-t td{padding:0;border:0}.leads-t td:nth-child(3),.leads-t td:nth-child(4){display:none}.leads-t td:nth-child(2){display:block!important}.leads-t td.t-act{display:flex!important;grid-column:1/-1;gap:14px;justify-content:flex-start}.leads-t .rowbtn{margin:0}.leads-t td.empty{grid-column:1/-1}}
 #leadsSec .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.lead-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.imp-help{font-size:13px;opacity:.75;margin:0 0 12px;line-height:1.6}.imp-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}.imp-file{cursor:pointer}.imp-name{font-size:13px;opacity:.7;word-break:break-all}
+#impText{width:100%;box-sizing:border-box;border:1px solid #E6E3DA;border-radius:10px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,monospace;resize:vertical;background:#fff}
+.imp-sum{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FAF9F5;border:1px solid #EEECE4;font-size:14px;line-height:1.7}.imp-sum b{font-weight:600}.imp-sum ul{margin:6px 0 0;padding-left:18px;max-height:220px;overflow:auto;font-size:13px}
 @media (min-width:901px){.shell>main{padding-top:25.5px}.shell .top{align-items:flex-start}.shell .top-r{margin-top:-1px}}
 .ch-top{align-items:stretch;margin-bottom:28px}.ch-top>.card{display:flex;flex-direction:column;margin:0}
 .cp-big{display:flex;align-items:center;gap:18px;margin:6px 0 22px}
@@ -858,7 +862,15 @@ tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashe
       <tbody id="buyersRows"></tbody></table></div></div>
   </section>
   <section id="leadsSec">
-    <div class="sec-head"><div><h2>가능 거래처</h2><p id="leadsSub">연락해 볼 네일몰·샵·유통처</p></div><button type="button" class="btn primary sm" id="addLead">추가</button></div>
+    <div class="sec-head"><div><h2>가능 거래처</h2><p id="leadsSub">연락해 볼 네일몰·샵·유통처</p></div><div class="lead-btns"><button type="button" class="btn ghost sm" id="importLead">파일로 업데이트</button><button type="button" class="btn primary sm" id="addLead">추가</button></div></div>
+    <div class="card editor" id="importEdit" hidden>
+      <div class="ed-h"><h3>파일로 업데이트</h3><button type="button" class="rowbtn" data-close="importEdit">닫기</button></div>
+      <p class="imp-help">메일 발송 결과 파일(JSON)이나 매일 발송 보고의 CSV를 올리거나 붙여 넣으세요. 이메일 주소로 맞춰서 새 곳은 추가하고, 반송·답장은 상태를 바꿔요. 협의 중 · 샘플 발송 · 거래 시작 · 보류로 직접 바꾼 곳은 그대로 둬요.</p>
+      <div class="imp-row"><label class="btn ghost sm imp-file">파일 고르기<input type="file" id="impFile" accept=".json,.csv,.txt,application/json,text/csv" hidden></label><span class="imp-name" id="impName"></span></div>
+      <textarea id="impText" rows="5" placeholder="또는 여기에 JSON / CSV 내용을 붙여 넣기"></textarea>
+      <div class="imp-sum" id="impSum" hidden></div>
+      <div class="actions"><span class="msg" id="impMsg" role="status"></span><button type="button" class="btn ghost" id="impPreview">미리 보기</button><button type="button" class="btn primary" id="impApply" disabled>반영하기</button></div>
+    </div>
     <div class="lead-kpis" id="leadKpis" role="group" aria-label="한눈에 보기"></div>
     <div class="lead-tools">
       <div class="seg-g" role="group" aria-label="묶어 보기"><button type="button" data-g="country">나라별</button><button type="button" data-g="date">보낸 날짜별</button></div>
@@ -1984,6 +1996,78 @@ $('leadSearch').addEventListener('input',e=>{leadQ=e.target.value;leadShow=60;dr
 document.querySelectorAll('.seg-g button').forEach(b=>b.addEventListener('click',()=>{leadGroup=b.dataset.g;try{localStorage.setItem('olv-lead-group',leadGroup);}catch(e){}drawLeads();}));
 $('leadStatusSel').addEventListener('change',e=>{leadFilter=e.target.value;leadDue=false;leadShow=60;drawLeads();});
 $('leadCountrySel').addEventListener('change',e=>{leadCountry=e.target.value;leadShow=60;drawLeads();});
+/* ===== 파일로 업데이트: 메일 발송 결과(JSON) · 매일 발송 보고(CSV) → 가능 거래처 ===== */
+const IMP_KEEP=['샘플 발송','협의 중','거래 시작','보류'];        // 직접 바꾼 상태는 그대로
+const IMP_CSV_ST={'발송 완료':'sent','재발송 완료':'sent','반송: 없는 이메일':'bounced_no_address','반송: 없는 도메인':'bounced_no_domain','반송: 파일 용량 초과':'bounced_too_large','반송: 상대 서버 오류':'bounced_server','배달 지연':'delayed','답장 옴':'replied','회신 받음':'replied','자동 응답만':'auto_reply'};
+const IMP_BOUNCE={bounced_no_address:['없는 이메일 주소','다른 연락처(문의 폼·인스타) 찾기'],bounced_no_domain:['없는 도메인 (사이트가 없어졌을 수 있음)','연락처 다시 확인'],bounced_server:['상대 메일 서버 오류','며칠 뒤 다시 보내기'],bounced_too_large:['첨부 파일 용량 초과','첨부 줄여 다시 보내기']};
+const FREE_MAIL=/@(gmail|yahoo|hotmail|outlook|icloud|naver|daum)\./i;
+function csvRows(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(v=>v.trim()))rows.push(row);row=[];}else f+=c;}
+  row.push(f);if(row.some(v=>v.trim()))rows.push(row);return rows;}
+function impParse(text){
+  text=text.replace(/^﻿/,'').trim();if(!text)throw new Error('내용이 비어 있어요.');
+  if(/^[\[{]/.test(text)){let j;try{j=JSON.parse(text);}catch(e){throw new Error('JSON 형식이 맞지 않아요.');}
+    const arr=Array.isArray(j)?j:(j.records||j.rows||j.leads||[]);if(!Array.isArray(arr)||!arr.length)throw new Error('JSON 안에 records 목록이 없어요.');
+    return arr.map(r=>({company:r.company||r.name||r['업체명'],email:r.email||r.contact||r['이메일'],domain:r.domain||'',country:r.country||r['나라']||'',lang:r.language||r.lang||'',
+      sentAt:r.first_sent_at||r.sentAt||r['작성일']||'',st:r.status&&!/[가-힣]/.test(r.status)?r.status:(IMP_CSV_ST[r.status_label||r.status||r['상태']]||'sent'),detail:r.status_detail||r.mailDetail||'',
+      reply:r.reply||null,followups:+r.our_followups||+r.followups||0,thread:r.thread_id||r.thread||r['스레드ID']||'',note:r.note_ko||r['비고']||'',type:r.type||r['종류']||''}));}
+  const rows=csvRows(text),head=rows.shift().map(h=>h.trim());const ix=k=>head.indexOf(k);
+  if(ix('이메일')<0)throw new Error('CSV 첫 줄에 "이메일" 칸이 있어야 해요.');
+  return rows.map(c=>{const g=k=>ix(k)<0?'':(c[ix(k)]||'').trim();const st=g('상태');
+    return {company:g('업체명'),email:g('이메일'),domain:g('웹사이트').replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,''),country:g('나라'),lang:'',sentAt:g('작성일'),
+      st:IMP_CSV_ST[st]||(st.startsWith('반송')?'bounced_server':st.includes('답장')||st.includes('회신')?'replied':st.includes('자동')?'auto_reply':'sent'),detail:'',reply:null,followups:0,thread:g('스레드ID'),note:g('비고'),type:g('종류')};});
+}
+const impMD=s=>s?`${+s.slice(5,7)}.${+s.slice(8,10)}`:'';
+const impPlus=(s,n)=>{const d=new Date((s||today()).slice(0,10)+'T00:00:00');d.setDate(d.getDate()+n);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
+function impDerive(r){
+  const parts=[r.sentAt?`${impMD(r.sentAt)} 첫 메일${r.followups?` · 후속 ${r.followups}회`:''}`:'메일 보냄'];let status='연락함',next=r.sentAt?impPlus(r.sentAt,r.followups?14:7):'';
+  if(r.st==='sent')parts.push('답 없음');
+  else if(r.st==='auto_reply')parts.push(`자동 응답만${r.reply?.last_at?` (${impMD(r.reply.last_at)})`:''}`);
+  else if(r.st==='delayed'){parts.push('배달 지연 중');next=r.sentAt?impPlus(r.sentAt,3):'';}
+  else if(r.st.startsWith('bounced')){const b=IMP_BOUNCE[r.st]||IMP_BOUNCE.bounced_server;status='메일 반송';parts.push(`반송: ${b[0]} → ${b[1]}`);next=['bounced_server','bounced_too_large'].includes(r.st)?today():'';}
+  else if(r.st==='replied'){status='답장 옴';parts.push(`회신${r.reply?.last_at?' '+impMD(r.reply.last_at):''}${r.reply?.we_replied_after?' · 우리 답장 보냄':''}`);next=impPlus(today(),1);}
+  if(r.note)parts.push(r.note);
+  return {status,next,memo:parts.join(' · ')};
+}
+let impPlan=null;
+function impBuild(text){
+  const recs=impParse(text).filter(r=>r.email&&/@/.test(r.email));if(!recs.length)throw new Error('이메일이 있는 줄이 없어요.');
+  const L=mkt.leads||[],byMail=new Map(L.map(l=>[(l.contact||'').toLowerCase(),l]));
+  const plan={add:[],upd:[],same:0,kept:0};
+  for(const r of recs){const em=r.email.trim().toLowerCase(),d=impDerive(r),old=byMail.get(em);
+    const mailInfo={mail:r.st==='sent'?'발송 완료 (답 없음)':(Object.keys(IMP_CSV_ST).find(k=>IMP_CSV_ST[k]===r.st)||r.st),mailDetail:(r.detail||'').slice(0,300)};
+    if(!old){const dom=r.domain||(FREE_MAIL.test(em)?'':em.split('@')[1]);
+      plan.add.push({id:'ob-'+(r.thread||uid()),name:r.company||em,buyer:'',link:dom?'https://'+dom:'',status:d.status,contact:r.email.trim(),next:d.next,memo:d.memo,country:r.country||'',
+        lang:r.lang||(r.country==='일본'?'ja':'en'),sentAt:r.sentAt||'',followups:r.followups,...mailInfo,reply:r.reply||null,thread:r.thread||'',src:'upload-'+today()});byMail.set(em,plan.add[plan.add.length-1]);continue;}
+    if(IMP_KEEP.includes(old.status)){plan.kept++;continue;}
+    const ch={};
+    if(old.status!==d.status&&!(old.status==='답장 옴'&&d.status==='연락함'))ch.status=d.status;
+    if(ch.status){ch.next=d.next;ch.memo=d.memo+(old.memo&&!/^\d+\.\d+ 첫 메일|^메일 보냄/.test(old.memo)?' · '+old.memo:'');}
+    const newReply=r.reply&&JSON.stringify(r.reply)!==JSON.stringify(old.reply),moreFu=r.followups&&r.followups!==old.followups;
+    if(!ch.status&&(newReply||moreFu)&&/^\d+\.\d+ 첫 메일|^메일 보냄/.test(old.memo||'')&&old.memo!==d.memo)ch.memo=d.memo;   // 새 정보가 있을 때만 메모를 새로 씀
+    if(newReply)ch.reply=r.reply;
+    if(moreFu)ch.followups=r.followups;
+    if(!old.country&&r.country)ch.country=r.country;
+    if(Object.keys(ch).length)plan.upd.push({lead:old,ch:{...ch,...(ch.status?mailInfo:{})}});else plan.same++;}
+  return plan;
+}
+function impShow(plan){const s=$('impSum');s.hidden=false;
+  const st=a=>Object.entries(a.reduce((m,x)=>(m[x]=(m[x]||0)+1,m),{})).map(([k,v])=>`${k} ${v}`).join(' · ');
+  s.replaceChildren(h('div',{},h('b',{text:`새로 추가 ${num(plan.add.length)}곳`}),plan.add.length?' ('+st(plan.add.map(x=>x.status))+')':'',' / ',h('b',{text:`바뀜 ${num(plan.upd.length)}곳`}),
+      plan.upd.length?' ('+st(plan.upd.map(x=>x.ch.status||'메모·답장 정보'))+')':'',` / 그대로 ${num(plan.same)}곳`,plan.kept?` / 직접 정한 상태라 건드리지 않음 ${num(plan.kept)}곳`:''),
+    (plan.add.length||plan.upd.length)?h('ul',{},...plan.add.slice(0,40).map(x=>h('li',{text:`추가: ${x.name} (${x.country||'나라 없음'}) · ${x.status}`})),
+      ...plan.upd.slice(0,40).map(x=>h('li',{text:`바뀜: ${x.lead.name} · ${x.lead.status} → ${x.ch.status||x.lead.status}`})),
+      plan.add.length+plan.upd.length>80?h('li',{text:'…'}):null):null);
+  $('impApply').disabled=!(plan.add.length||plan.upd.length);}
+$('importLead').onclick=()=>{impPlan=null;$('impText').value='';$('impName').textContent='';$('impSum').hidden=true;$('impApply').disabled=true;$('impMsg').textContent='';openEditor('importEdit');};
+$('impFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('impName').textContent=f.name;$('impText').value=await f.text();e.target.value='';$('impPreview').click();});
+$('impText').addEventListener('input',()=>{impPlan=null;$('impApply').disabled=true;});
+$('impPreview').onclick=()=>{try{impPlan=impBuild($('impText').value);impShow(impPlan);$('impMsg').textContent='';}catch(err){impPlan=null;$('impSum').hidden=true;$('impApply').disabled=true;$('impMsg').textContent=err.message||'읽지 못했어요.';}};
+$('impApply').onclick=()=>{if(!impPlan)return;mkt.leads=mkt.leads||[];
+  for(const u of impPlan.upd)Object.assign(u.lead,u.ch);mkt.leads.push(...impPlan.add);
+  const n=impPlan.add.length,m=impPlan.upd.length;impPlan=null;$('impApply').disabled=true;mktSave();
+  $('impMsg').textContent=`반영했어요. 추가 ${num(n)}곳, 바뀜 ${num(m)}곳.`;$('impSum').hidden=true;};
 function openLead(x){editingLead=x?x.id:null;formSet($('leadForm'),x||{status:LEAD_ST[0]});
   $('leadTitle').textContent=x?`${x.name} 고치기`:'잠재 거래처 추가';openEditor('leadEdit');}
 $('addLead').onclick=()=>openLead(null);
