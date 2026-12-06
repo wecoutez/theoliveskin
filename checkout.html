@@ -6,6 +6,8 @@
 <title>Checkout — Olive Skin Glow Drop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.paypal.com">
+<link rel="preconnect" href="https://www.paypalobjects.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap">
 <style>
 :root{
@@ -189,14 +191,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       qty:"수량", subtotal:"상품 금액", shipTo:"배송 국가", shipping:"배송비", total:"총 결제 금액 (USD)",
       n4:"한국에서 추적 가능한 국제우편으로 보내드려요. 배송비는 받는 나라와 주문 수량에 따라 정해져요.",
       shipMismatch:"PayPal에 입력한 배송 국가에 맞춰 배송비를 바꾸지 못했어요. 위에서 배송 국가를 맞게 고른 뒤 다시 결제해 주세요. 금액은 청구되지 않았어요.",
-      noShip:"죄송해요, 이 나라로는 아직 배송하지 않아요. 아래 "이메일 보내기"로 문의해 주세요.",
+      noShip:"죄송해요, 이 나라로는 아직 배송하지 않아요. 아래 ‘이메일 보내기’로 문의해 주세요.",
       n1:"배송지는 PayPal 창에서 안전하게 입력해요.", n2:"결제가 끝나면 PayPal이 주문 확인 메일을 보내드려요.", n3:"문의: <a href='./#mail'>이메일 보내기</a>",
       payTitle:"결제 수단", payHint:"PayPal로 결제하거나, '체크카드·신용카드'를 선택하세요. PayPal 계정이 없어도 돼요.",
       loading:"안전한 결제창을 불러오는 중…", secure:"PayPal 안전 결제 · 카드 결제 가능",
       thanks:"감사합니다", thanksBody:"주문이 완료됐어요. PayPal이 영수증을 메일로 보내드리고, 배송 안내도 같은 주소로 보내드릴게요.",
       orderRef:"주문 번호", continue:"올리브 스킨으로 돌아가기",
       errLoad:"결제창을 불러오지 못했어요. 광고 차단 기능을 끄거나 페이지를 새로고침한 뒤 다시 시도해 주세요.",
-      errPay:"결제가 완료되지 않았어요. 금액은 청구되지 않았으니 다시 시도해 주세요. 계속 안 되면 아래 "이메일 보내기"로 알려 주세요.",
+      errPay:"결제가 완료되지 않았어요. 금액은 청구되지 않았으니 다시 시도해 주세요. 계속 안 되면 아래 ‘이메일 보내기’로 알려 주세요.",
       cancelled:"결제를 취소했어요. 준비되면 다시 시도해 주세요.",
       processing:"결제를 확인하고 있어요. 창을 닫지 말아 주세요…",
       free:"무료"
@@ -222,12 +224,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   var nodes = document.querySelectorAll('[data-i18n]');
   nodes.forEach(function(n){ T.en[n.dataset.i18n] = n.innerHTML; });
   T.en.errLoad = "Checkout couldn't load. Turn off any ad blocker or refresh the page, then try again.";
-  T.en.errPay = "Payment didn't go through and you haven't been charged. Please try again, or use "Send us an email" below if it keeps happening.";
+  T.en.errPay = "Payment didn't go through and you haven't been charged. Please try again, or use ‘Send us an email’ below if it keeps happening.";
   T.en.cancelled = "Payment cancelled. Try again whenever you're ready.";
   T.en.processing = "Confirming your payment. Please keep this page open…";
   T.en.shipMismatch = "We couldn't update shipping to match the country you entered in PayPal. Please choose the right country above and pay again. You haven't been charged.";
   T.en.free = "Free";
-  T.en.noShip = "Sorry, we don't ship to this country yet. Please use "Send us an email" below.";
+  T.en.noShip = "Sorry, we don't ship to this country yet. Please use ‘Send us an email’ below.";
 
   var params = new URLSearchParams(location.search);
   var lang = params.get('lang');
