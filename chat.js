@@ -78,7 +78,7 @@
     formC: { en: 'Email or phone', ko: '휴대폰 번호 또는 이메일', ja: 'メールまたは電話番号' },
     send: { en: 'Send', ko: '보내기', ja: '送信' },
     sent: { en: 'Thanks! We got your message and will reply soon.', ko: '접수됐어요! 확인하는 대로 남겨 주신 연락처로 답해 드릴게요.', ja: '受け付けました。確認しだい、ご連絡先へお返事します。' },
-    fail: { en: "Couldn't send it. Please try again in a moment.", ko: '전송이 안 됐어요. 잠시 후 다시 보내 주세요.', ja: '送信できませんでした。少し時間をおいて再度お試しください。' },
+    fail: { en: "Couldn't send it. Please try again in a moment, or pick another question below.", ko: '전송이 안 됐어요. 잠시 후 다시 보내 주시거나, 아래에서 다른 질문을 골라 주세요.', ja: '送信できませんでした。少し時間をおいて再度お試しいただくか、下から別の質問をお選びください。' },
     needC: { en: 'Please add an email or phone so we can reply.', ko: '답을 드릴 연락처를 적어 주세요.', ja: 'ご返信先の連絡先をご記入ください。' },
     type: { en: 'Type a question', ko: '궁금한 걸 적어 주세요', ja: '質問を入力' },
     close: { en: 'Close', ko: '닫기', ja: '閉じる' }
@@ -87,7 +87,7 @@
   var root = document.createElement('div');
   root.className = 'osc';
   document.body.appendChild(root);
-  var fab, panel, log, form, input, started = false, lastLang = '';
+  var fab, panel, log, form, input, started = false, lastLang = '', draft = null;
 
   var ICON = {
     chat: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>',
@@ -126,7 +126,7 @@
 
   function humanButtons(w) {
     var leave = document.createElement('button'); leave.type = 'button'; leave.className = 'osc-human'; leave.textContent = L(T.leave);
-    leave.onclick = function () { clearChips(); contactForm(''); };
+    leave.onclick = function () { clearChips(); var d = draft && draft.kind !== 'email' ? draft : null; contactForm(d ? d.q : '', '', '', d && d.c); };
     w.appendChild(leave);
     mailButton(w);
     if (KAKAO && lang() === 'ko') {
@@ -144,7 +144,7 @@
   }
   function mailButton(w) {
     var m = document.createElement('button'); m.type = 'button'; m.className = 'osc-human ghost'; m.textContent = L(T.mail);
-    m.onclick = function () { clearChips(); contactForm('', 'email'); };
+    m.onclick = function () { clearChips(); var d = draft && draft.kind === 'email' ? draft : null; contactForm(d ? d.q : '', 'email', d ? d.subject : '', d && d.c); };
     w.appendChild(m);
   }
   function match(q) {
@@ -171,13 +171,13 @@
   }
 
   /* 1:1 상담 남기기 / 이메일 보내기 — Apps Script 'chat' 으로 보내 '상담' 탭에 저장 + 지메일로 알림 */
-  function contactForm(q, kind, subject) {
+  function contactForm(q, kind, subject, c) {
     var mail = kind === 'email';
     if (mail) add('bot', L(subject === 'wholesale' ? T.mailWs : T.mailHi));
     var f = document.createElement('form'); f.className = 'osc-m bot osc-form';
     f.innerHTML =
       '<label>' + L(mail ? T.formM : T.formQ) + '<textarea name="q" rows="' + (mail ? 5 : 3) + '" maxlength="' + (mail ? 2000 : 600) + '" required>' + esc(q) + '</textarea></label>' +
-      '<label>' + L(mail ? T.formE : T.formC) + '<input name="c" maxlength="120" autocomplete="email"' + (mail ? ' type="email" inputmode="email"' : '') + ' required></label>' +
+      '<label>' + L(mail ? T.formE : T.formC) + '<input name="c" maxlength="120" autocomplete="email"' + (mail ? ' type="email" inputmode="email"' : '') + ' required value="' + esc(c || '') + '"></label>' +
       '<div class="osc-row"><button type="submit" class="osc-human">' + L(T.send) + '</button></div>';
     log.appendChild(f);
     log.scrollTop = log.scrollHeight;
@@ -190,10 +190,13 @@
       var body = JSON.stringify({ action: 'chat', kind: mail ? 'email' : 'chat', subject: subject || '', question: question, contact: contact, lang: lang(), page: location.href });
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
         .then(function (r) { return r.json(); })
-        .then(function (r) { if (!r || !r.ok) throw new Error('fail'); f.remove(); add('bot', L(T.sent)); chips(); log.scrollTop = log.scrollHeight; })
+        .then(function (r) { if (!r || !r.ok) throw new Error('fail'); draft = null; f.remove(); add('bot', L(T.sent)); chips(); log.scrollTop = log.scrollHeight; })
         .catch(function () {
-          btn.disabled = false;
+          // 실패하면 폼을 닫고 안내 + 질문 메뉴를 다시 보여 줌 (적은 내용은 다시 누를 때 그대로 채움)
+          draft = { q: question, c: contact, kind: kind, subject: subject };
+          f.remove();
           add('bot', L(T.fail));
+          chips();
           log.scrollTop = log.scrollHeight;
         });
     };
