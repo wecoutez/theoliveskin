@@ -2120,7 +2120,7 @@ async function refresh(){
   catch(e){if(e?.error==='no_admin_key')return;if(e?.error==='auth'||e?.error==='locked')lockOut($('lockMsg').textContent||'다시 비밀번호를 넣어 주세요.');else showError(e);}}
 
 /* 비밀번호는 코드에 없음. 아래는 비밀번호를 거꾸로 알아낼 수 없는 확인값만 있음 → 맞는지 즉시 판단 */
-const PW_SALT='0IR1ZeueXFTwXly7bDNW8Q==', PW_CHECK='+jMtXcV1aefwooReIFMRC5FAGpS1yqhB+zBfi0jPRG4=';
+const PW_SALT='6tGZ8M6q4WbhV3E8O70xmQ==', PW_CHECK='q5+UBqTycGCSZBMqGQ0e4oPzM0u4+f1ige1g5FYPcxM=';
 async function pwOk(pw){try{const u=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   const v=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u(PW_SALT),iterations:150000},base,256));
