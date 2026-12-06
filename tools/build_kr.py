@@ -6,11 +6,16 @@ index.html 을 고친 뒤 이 파일을 다시 실행하면 kr/ 도 같이 바�
 한국어 사이트는 한국어로 고정, 가격은 원화, 구매는 페이앱 링크로 연결.
 """
 from pathlib import Path
+import re
 
 
 PRICE_WON = 30000
 PRICE_KRW = f"{PRICE_WON:,}"
 SITE = "https://www.theoliveskin.com"
+HREFLANG = (f'\n<link rel="alternate" hreflang="en" href="{SITE}/">'
+            f'\n<link rel="alternate" hreflang="ko" href="{SITE}/kr/">'
+            f'\n<link rel="alternate" hreflang="ja" href="{SITE}/ja/">'
+            f'\n<link rel="alternate" hreflang="x-default" href="{SITE}/">')
 
 
 root = Path(__file__).resolve().parent.parent
@@ -26,24 +31,23 @@ def rep(old, new, count=1):
 
 
 # 영어 페이지에만 필요한 줄 빼기
-rep('\n<link rel="alternate" hreflang="en" href="https://www.theoliveskin.com/">\n<link rel="alternate" hreflang="ko" href="https://www.theoliveskin.com/kr/">', '')  # 영어 페이지용 줄은 빼고 위에서 새로 넣음
-rep("  if(start === 'ko'){ location.replace('kr/'); return; }  // 한국어는 /kr 사이트로\n", "")
-rep("if(b.dataset.lang === 'ko'){ location.href = 'kr/'; return; } setLang(b.dataset.lang);", "setLang(b.dataset.lang);")
+rep(f'\n<link rel="canonical" href="{SITE}/">' + HREFLANG, '')  # 영어 페이지용 줄은 빼고 위에서 새로 넣음
+rep("  if(start === 'ko'){ location.replace('kr/' + location.hash); return; }  // 한국어는 /kr 사이트로\n", "")
+rep("  if(start === 'ja'){ location.replace('ja/' + location.hash); return; }  // 일본어는 /ja 사이트로\n", "")
+rep("if(b.dataset.lang === 'ko'){ location.href = 'kr/'; return; } if(b.dataset.lang === 'ja'){ location.href = 'ja/'; return; } setLang(b.dataset.lang);", "setLang(b.dataset.lang);")
 
 # 문서 언어 · 검색엔진용 주소
 rep('<html lang="en">', '<html lang="ko">')
 rep('<meta name="description" content="Olive Skin Glow Drop — a healing daily care oil with cold-pressed olive and avocado, inspired by Napa Valley.">',
     '<meta name="description" content="올리브 스킨 글로우 드롭 — 콜드프레스 올리브 오일과 아보카도 오일을 담은 네일 & 바디 케어 오일. 나파 밸리의 올리브 숲에서 영감을 받은 한 방울의 힐링.">\n'
-    f'<link rel="canonical" href="{SITE}/kr/">\n'
-    f'<link rel="alternate" hreflang="en" href="{SITE}/">\n'
-    f'<link rel="alternate" hreflang="ko" href="{SITE}/kr/">')
+    f'<link rel="canonical" href="{SITE}/kr/">' + HREFLANG)
 
 # kr/ 폴더에서 이미지·영상 경로가 맞도록
 for attr, n in (("src", 17), ("data-src", 3), ("poster", 1)):
     rep(f' {attr}="images/', f' {attr}="../images/', n)
 
 rep('<script src="analytics.js" defer></script>', '<script src="../analytics.js" defer></script>')
-rep('<script src="chat.js?v=202612063" defer></script>', '<script src="../chat.js?v=202612061" defer></script>')
+s = re.sub(r'<script src="chat\.js\?v=(\d+)" defer></script>', r'<script src="../chat.js?v=\1" defer></script>', s, count=1)
 
 # 가격 · 구매 — 원화, 페이앱
 rep('<p class="price">$30<small>USD</small></p>', f'<p class="price">{PRICE_KRW}<small>원</small></p>')
@@ -61,7 +65,7 @@ rep("var current = 'en';", f"var current = 'en', PRICE_WON = {PRICE_WON};")
 
 # 언어: 한국어 고정, EN/JA 는 영어 사이트로 이동
 rep("document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });",
-    "document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ if(b.dataset.lang !== 'ko') location.href = '../?lang=' + b.dataset.lang; }); });")
+    "document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ if(b.dataset.lang === 'en') location.href = '../?lang=en'; else if(b.dataset.lang === 'ja') location.href = '../ja/'; }); });")
 rep("""  var start = 'en';
   try{ start = localStorage.getItem('os-lang') || 'en'; }catch(e){}
   var q = new URLSearchParams(location.search).get('lang');

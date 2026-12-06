@@ -9,6 +9,8 @@
 <link rel="canonical" href="https://www.theoliveskin.com/kr/">
 <link rel="alternate" hreflang="en" href="https://www.theoliveskin.com/">
 <link rel="alternate" hreflang="ko" href="https://www.theoliveskin.com/kr/">
+<link rel="alternate" hreflang="ja" href="https://www.theoliveskin.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.theoliveskin.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600&display=swap">
@@ -487,7 +489,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
   addEventListener('pageshow',e=>{if(e.persisted)window.scrollTo(0,0);});}
 </script>
 <script src="../analytics.js" defer></script>
-<script src="../chat.js?v=202612061" defer></script>
+<script src="../chat.js?v=202612063" defer></script>
 </head>
 <body>
 
@@ -860,7 +862,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
     if(typeof mainImg!=='undefined' && mainImg) mainImg.alt = d[mainKey] || mainImg.alt;
     document.querySelectorAll('.thumbs button').forEach(function(b){ b.setAttribute('aria-label', d[b.dataset.alt] || ''); });
   }
-  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ if(b.dataset.lang !== 'ko') location.href = '../?lang=' + b.dataset.lang; }); });
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ if(b.dataset.lang === 'en') location.href = '../?lang=en'; else if(b.dataset.lang === 'ja') location.href = '../ja/'; }); });
 
   document.getElementById('qty-minus').addEventListener('click', function(){ if(qty>1){qty--;updateBuy();} });
   document.getElementById('qty-plus').addEventListener('click', function(){ if(qty<10){qty++;updateBuy();} });

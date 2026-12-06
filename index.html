@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Olive Skin Glow Drop</title>
 <meta name="description" content="Olive Skin Glow Drop — a healing daily care oil with cold-pressed olive and avocado, inspired by Napa Valley.">
+<link rel="canonical" href="https://www.theoliveskin.com/">
 <link rel="alternate" hreflang="en" href="https://www.theoliveskin.com/">
 <link rel="alternate" hreflang="ko" href="https://www.theoliveskin.com/kr/">
+<link rel="alternate" hreflang="ja" href="https://www.theoliveskin.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.theoliveskin.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600&display=swap">
@@ -858,7 +861,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
     if(typeof mainImg!=='undefined' && mainImg) mainImg.alt = d[mainKey] || mainImg.alt;
     document.querySelectorAll('.thumbs button').forEach(function(b){ b.setAttribute('aria-label', d[b.dataset.alt] || ''); });
   }
-  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ if(b.dataset.lang === 'ko'){ location.href = 'kr/'; return; } setLang(b.dataset.lang); }); });
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ if(b.dataset.lang === 'ko'){ location.href = 'kr/'; return; } if(b.dataset.lang === 'ja'){ location.href = 'ja/'; return; } setLang(b.dataset.lang); }); });
 
   document.getElementById('qty-minus').addEventListener('click', function(){ if(qty>1){qty--;updateBuy();} });
   document.getElementById('qty-plus').addEventListener('click', function(){ if(qty<10){qty++;updateBuy();} });
@@ -912,7 +915,8 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
   try{ start = localStorage.getItem('os-lang') || 'en'; }catch(e){}
   var q = new URLSearchParams(location.search).get('lang');
   if(q) start = q;
-  if(start === 'ko'){ location.replace('kr/'); return; }  // 한국어는 /kr 사이트로
+  if(start === 'ko'){ location.replace('kr/' + location.hash); return; }  // 한국어는 /kr 사이트로
+  if(start === 'ja'){ location.replace('ja/' + location.hash); return; }  // 일본어는 /ja 사이트로
   document.documentElement.lang = 'en';
   if(start !== 'en') setLang(start); else { updateBuy(); filmLabel(); }
 })();
