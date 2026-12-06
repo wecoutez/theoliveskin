@@ -626,8 +626,8 @@ tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashe
 .leads-t .lead-memo{max-width:340px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leads-t td.due{color:#B4532A;font-weight:600}
 .leads-t .rowbtn{margin-left:4px}
-@media (min-width:641px){.leads-t td:first-child{min-width:220px}.leads-t td:nth-child(2){white-space:nowrap}.leads-t .lead-memo{max-width:230px}}
-@media (max-width:640px){.leads-t,.leads-t tbody{display:block;min-width:0}.leads-t thead{display:none}.leads-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid #F2F1EB}.leads-t tr:last-child{border-bottom:0}.leads-t td{padding:0;border:0}.leads-t td:nth-child(2),.leads-t td:nth-child(4),.leads-t td:nth-child(5){display:none}.leads-t td.t-act{display:flex!important;grid-column:1/-1;gap:14px;justify-content:flex-start}.leads-t .rowbtn{margin:0}.leads-t td.empty{grid-column:1/-1}}
+@media (min-width:641px){.leads-t td:first-child{min-width:280px}.leads-t td:nth-child(2),.leads-t td:nth-child(4){white-space:nowrap}.leads-t .lead-memo{max-width:230px}}
+@media (max-width:640px){.leads-t,.leads-t tbody{display:block;min-width:0}.leads-t thead{display:none}.leads-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid #F2F1EB}.leads-t tr:last-child{border-bottom:0}.leads-t td{padding:0;border:0}.leads-t td:nth-child(3),.leads-t td:nth-child(4){display:none}.leads-t td:nth-child(2){display:block!important}.leads-t td.t-act{display:flex!important;grid-column:1/-1;gap:14px;justify-content:flex-start}.leads-t .rowbtn{margin:0}.leads-t td.empty{grid-column:1/-1}}
 #leadsSec .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 @media (min-width:901px){.shell>main{padding-top:25.5px}.shell .top{align-items:flex-start}.shell .top-r{margin-top:-1px}}
 .ch-top{align-items:stretch;margin-bottom:28px}.ch-top>.card{display:flex;flex-direction:column;margin:0}
@@ -856,7 +856,6 @@ tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashe
     <div class="card editor" id="leadEdit" hidden>
       <div class="ed-h"><h3 id="leadTitle">잠재 거래처</h3><button type="button" class="rowbtn" data-close="leadEdit">닫기</button></div>
       <form id="leadForm" autocomplete="off">
-        <label class="c2">유형<select name="type"></select></label>
         <label class="c2">이름<input name="name" required placeholder="예: 네일몰, 청담 ○○네일"></label>
         <label class="c2">바이어 이름<input name="buyer" placeholder="예: Gerard, 김○○ 실장"></label>
         <label class="c2">진행 상태<select name="status"></select></label>
@@ -870,7 +869,7 @@ tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashe
       </form>
     </div>
     <div class="card" style="padding:0;overflow:hidden"><div class="table-wrap"><table class="buyers-t leads-t">
-      <thead><tr><th>이름</th><th>유형</th><th>상태</th><th>연락처·메모</th><th>다음 연락</th><th></th></tr></thead>
+      <thead><tr><th>이름</th><th>상태</th><th>연락처</th><th>다음 연락</th><th></th></tr></thead>
       <tbody id="leadRows"></tbody></table></div></div>
   </section>
   </div>
@@ -1939,7 +1938,6 @@ function drawLeads(){
   const list=all.slice(0,leadShow);
   tb.replaceChildren(...(list.length?list.map(x=>h('tr',{},
     h('td',{},h('b',{text:x.name}),h('span',{class:'lead-sub',title:x.memo||'',text:[(FLAG[ctry(x)]||'')+' '+ctry(x),x.buyer&&'바이어 '+x.buyer,x.memo].filter(Boolean).join(' · ')})),
-    h('td',{text:x.type||''}),
     h('td',{},h('button',{type:'button',class:'status','data-s':x.status,title:'눌러서 다음 상태로',text:x.status,onclick:()=>{x.status=LEAD_ST[(LEAD_ST.indexOf(x.status)+1)%LEAD_ST.length];mktSave();}})),
     h('td',{class:'lead-memo',title:[x.contact,x.memo].filter(Boolean).join(' · '),text:x.contact||x.memo||'–'}),
     h('td',{class:x.next&&x.next<=td&&x.status!=='거래 시작'?'due':'',text:x.next?x.next.slice(5).replace('-','.'):'–'}),
@@ -1948,7 +1946,7 @@ function drawLeads(){
       h('button',{type:'button',class:'rowbtn',text:'주문 등록',onclick:()=>{go('orders');const f=$('orderForm');f.elements.buyer.value=x.name;const ch=f.elements.channel;if(x.type==='네일샵·살롱'||x.type==='네일 도매몰')ch.value='네일샵·살롱';else if(x.type==='편집숍·온라인몰')ch.value='온라인';$('add').scrollIntoView({behavior:'smooth'});f.elements.qty.focus({preventScroll:true});}}),
       h('button',{type:'button',class:'rowbtn',text:'고치기',onclick:()=>openLead(x)}),
       h('button',{type:'button',class:'rowbtn del',text:'지우기',onclick:()=>{if(!confirm(`"${x.name}"을(를) 지울까요?`))return;mkt.leads=L.filter(y=>y.id!==x.id);mktSave();}}))))
-    :[h('tr',{},h('td',{colspan:6,class:'empty',text:L.length?'조건에 맞는 곳이 없어요.':'연락해 볼 네일몰·샵을 추가해 보세요.'}))]));
+    :[h('tr',{},h('td',{colspan:5,class:'empty',text:L.length?'조건에 맞는 곳이 없어요.':'연락해 볼 네일몰·샵을 추가해 보세요.'}))]));
   const more=$('leadMore');if(more)more.remove();
   if(all.length>list.length)tb.closest('.card').after(h('button',{type:'button',id:'leadMore',class:'btn ghost sm lead-more',text:`${num(all.length-list.length)}곳 더 보기`,onclick:()=>{leadShow+=100;drawLeads();}}));
 }
@@ -1956,7 +1954,7 @@ const cnt2=(arr,st)=>arr.filter(x=>x.status===st).length;
 $('leadSearch').addEventListener('input',e=>{leadQ=e.target.value;leadShow=60;drawLeads();});
 $('leadStatusSel').addEventListener('change',e=>{leadFilter=e.target.value;leadDue=false;leadShow=60;drawLeads();});
 $('leadCountrySel').addEventListener('change',e=>{leadCountry=e.target.value;leadShow=60;drawLeads();});
-function openLead(x){editingLead=x?x.id:null;formSet($('leadForm'),x||{type:LEAD_TYPES[0],status:LEAD_ST[0]});
+function openLead(x){editingLead=x?x.id:null;formSet($('leadForm'),x||{status:LEAD_ST[0]});
   $('leadTitle').textContent=x?`${x.name} 고치기`:'잠재 거래처 추가';openEditor('leadEdit');}
 $('addLead').onclick=()=>openLead(null);
 $('leadForm').addEventListener('submit',ev=>{ev.preventDefault();const d=formGet(ev.target);if(!d.name)return;
@@ -2068,7 +2066,7 @@ fill($('chForm').elements.group,CH_GROUPS.map(g=>g[0]));fill($('chForm').element
 fill($('accForm').elements.platform,PLATFORMS.map(p=>p[0]));
 fill($('postForm').elements.platform,PLATFORMS.map(p=>p[0]));fill($('postForm').elements.type,POST_TYPES);
 fill($('postForm').elements.pillar,PILLARS);fill($('postForm').elements.status,POST_ST);fill($('postForm').elements.owner,MEMBERS,'정하지 않음');
-fill($('leadForm').elements.type,LEAD_TYPES);fill($('leadForm').elements.status,LEAD_ST);fill($('seedForm').elements.type,SEED_TYPES);fill($('seedForm').elements.status,SEED_ST);
+fill($('leadForm').elements.status,LEAD_ST);fill($('seedForm').elements.type,SEED_TYPES);fill($('seedForm').elements.status,SEED_ST);
 
 /* gentle 3D tilt */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
