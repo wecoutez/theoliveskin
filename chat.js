@@ -186,15 +186,21 @@
       var question = f.q.value.trim(), contact = f.c.value.trim();
       if (!question) return;
       if (!contact) { f.c.focus(); f.c.setCustomValidity(L(T.needC)); f.c.reportValidity(); return; }
-      var btn = f.querySelector('button'); btn.disabled = true;
+      // 바로 "접수됐어요"를 보여 주고 전송은 뒤에서 (Apps Script 는 시트 저장 + 메일까지 몇 초 걸림)
+      // keepalive: 창을 닫거나 다른 페이지로 가도 전송은 끝까지 감
       var body = JSON.stringify({ action: 'chat', kind: mail ? 'email' : 'chat', subject: subject || '', question: question, contact: contact, lang: lang(), page: location.href });
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      draft = null;
+      f.remove();
+      add('bot', L(T.sent));
+      chips();
+      log.scrollTop = log.scrollHeight;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true })
         .then(function (r) { return r.json(); })
-        .then(function (r) { if (!r || !r.ok) throw new Error('fail'); draft = null; f.remove(); add('bot', L(T.sent)); chips(); log.scrollTop = log.scrollHeight; })
+        .then(function (r) { if (!r || !r.ok) throw new Error('fail'); })
         .catch(function () {
-          // 실패하면 폼을 닫고 안내 + 질문 메뉴를 다시 보여 줌 (적은 내용은 다시 누를 때 그대로 채움)
+          // 실패하면 안내 + 질문 메뉴를 다시 보여 줌 (적은 내용은 다시 누를 때 그대로 채움)
           draft = { q: question, c: contact, kind: kind, subject: subject };
-          f.remove();
+          clearChips();
           add('bot', L(T.fail));
           chips();
           log.scrollTop = log.scrollHeight;
