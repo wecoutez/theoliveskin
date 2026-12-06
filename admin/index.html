@@ -351,6 +351,18 @@ a.kpi:hover{transform:translateY(-2px)}
 .lead-kpis button:hover{border-color:#CFCBBE}.lead-kpis button[aria-pressed="true"]{border-color:var(--olive,#4B5728);box-shadow:inset 0 0 0 1px var(--olive,#4B5728)}
 .lead-kpis small{font-size:12px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lead-kpis b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .lead-kpis .hot b{color:#B4532A}
+.seg-g{display:inline-flex;background:#fff;border:1px solid #E6E3DA;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto}
+.seg-g button{all:unset;cursor:pointer;height:32px;padding:0 12px;border-radius:7px;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
+.seg-g button[aria-pressed="true"]{background:var(--olive,#4B5728);color:#fff}
+.leads-t tr.grp td{padding:0;background:#FAF9F5;border-bottom:1px solid #EEECE4}
+.leads-t tr.grp button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14.5px}
+.leads-t tr.grp button:focus-visible{outline:2px solid var(--olive,#4B5728);outline-offset:-2px}
+.leads-t tr.grp .chev{display:inline-block;width:12px;font-size:18px;line-height:1;transition:transform .15s;opacity:.55;flex:none}.leads-t tr.grp button[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.leads-t tr.grp b{font-weight:600}.leads-t tr.grp .gn{opacity:.6;font-variant-numeric:tabular-nums}
+.leads-t tr.grp .gt{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.leads-t tr.grp .gt span{font-size:12px;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #E6E3DA;white-space:nowrap}
+.leads-t tr.grp .gt .hot{color:#B4532A;border-color:#E8C3B2}.leads-t tr.grp .gt .ok{color:var(--olive,#4B5728);border-color:#CFD3BF}
+@media (max-width:640px){.leads-t tr.grp{display:block!important;padding:0!important}.leads-t tr.grp td{display:block!important}.seg-g{flex:1 1 100%}.seg-g button{flex:1;justify-content:center}}
 @media (max-width:640px){.lead-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.lead-kpis button:nth-child(n+4){display:none}.lead-tools select{flex:1 1 40%}}
 .lead-more{display:block;margin:12px auto 4px}
 
@@ -846,9 +858,10 @@ tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashe
       <tbody id="buyersRows"></tbody></table></div></div>
   </section>
   <section id="leadsSec">
-    <div class="sec-head"><div><h2>연락해 볼 거래처</h2><p id="leadsSub">연락해 볼 네일몰·샵·유통처</p></div><button type="button" class="btn primary sm" id="addLead">추가</button></div>
+    <div class="sec-head"><div><h2>가능 거래처</h2><p id="leadsSub">연락해 볼 네일몰·샵·유통처</p></div><button type="button" class="btn primary sm" id="addLead">추가</button></div>
     <div class="lead-kpis" id="leadKpis" role="group" aria-label="한눈에 보기"></div>
     <div class="lead-tools">
+      <div class="seg-g" role="group" aria-label="묶어 보기"><button type="button" data-g="country">나라별</button><button type="button" data-g="date">보낸 날짜별</button></div>
       <select id="leadStatusSel" aria-label="진행 상태"></select>
       <select id="leadCountrySel" aria-label="나라"></select>
       <input type="search" id="leadSearch" placeholder="이름 · 바이어 · 이메일 · 메모 찾기" aria-label="거래처 찾기">
@@ -1912,6 +1925,7 @@ $('buyerForm').addEventListener('submit',async ev=>{
   $('buyerTitle').textContent=`${name} 정보`;mktSave();drawBuyers();flash('buyerMsg','저장했어요.');
 });
 let leadFilter='전체',leadCountry='전체',leadQ='',leadShow=60,leadDue=false,editingLead=null;
+let leadGroup='country',leadOpen={};try{leadGroup=localStorage.getItem('olv-lead-group')||'country';leadOpen=JSON.parse(localStorage.getItem('olv-lead-open')||'{}')||{};}catch(e){}
 function drawLeads(){
   const tb=$('leadRows');if(!tb)return;const L=mkt.leads||[];
   const cnt=st=>L.filter(x=>x.status===st).length;
@@ -1935,8 +1949,8 @@ function drawLeads(){
   const q=leadQ.trim().toLowerCase();
   const all=inC.filter(x=>(leadFilter==='전체'||(leadFilter==='답장·협의'?['답장 옴','협의 중','샘플 발송'].includes(x.status):x.status===leadFilter))&&(!leadDue||isDue(x))&&(!q||[x.name,x.buyer,x.contact,x.memo,x.link].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>(LEAD_PRIO.indexOf(a.status)-LEAD_PRIO.indexOf(b.status))||(a.next||'9').localeCompare(b.next||'9')||(b.sentAt||'').localeCompare(a.sentAt||''));
-  const list=all.slice(0,leadShow);
-  tb.replaceChildren(...(list.length?list.map(x=>h('tr',{},
+  // 나라별 / 보낸 날짜별로 묶어서 보여 줌 (묶음 머리를 누르면 펼치기·접기)
+  const rowOf=x=>h('tr',{},
     h('td',{},h('b',{text:x.name}),h('span',{class:'lead-sub',title:x.memo||'',text:[(FLAG[ctry(x)]||'')+' '+ctry(x),x.buyer&&'바이어 '+x.buyer,x.memo].filter(Boolean).join(' · ')})),
     h('td',{},h('button',{type:'button',class:'status','data-s':x.status,title:'눌러서 다음 상태로',text:x.status,onclick:()=>{x.status=LEAD_ST[(LEAD_ST.indexOf(x.status)+1)%LEAD_ST.length];mktSave();}})),
     h('td',{class:'lead-memo',title:[x.contact,x.memo].filter(Boolean).join(' · '),text:x.contact||x.memo||'–'}),
@@ -1945,13 +1959,29 @@ function drawLeads(){
       x.link&&h('a',{class:'rowbtn',href:safeUrl(x.link),target:'_blank',rel:'noopener',text:'사이트'}),
       h('button',{type:'button',class:'rowbtn',text:'주문 등록',onclick:()=>{go('orders');const f=$('orderForm');f.elements.buyer.value=x.name;const ch=f.elements.channel;if(x.type==='네일샵·살롱'||x.type==='네일 도매몰')ch.value='네일샵·살롱';else if(x.type==='편집숍·온라인몰')ch.value='온라인';$('add').scrollIntoView({behavior:'smooth'});f.elements.qty.focus({preventScroll:true});}}),
       h('button',{type:'button',class:'rowbtn',text:'고치기',onclick:()=>openLead(x)}),
-      h('button',{type:'button',class:'rowbtn del',text:'지우기',onclick:()=>{if(!confirm(`"${x.name}"을(를) 지울까요?`))return;mkt.leads=L.filter(y=>y.id!==x.id);mktSave();}}))))
+      h('button',{type:'button',class:'rowbtn del',text:'지우기',onclick:()=>{if(!confirm(`"${x.name}"을(를) 지울까요?`))return;mkt.leads=L.filter(y=>y.id!==x.id);mktSave();}})));
+  const WD='일월화수목금토';
+  const gk=x=>leadGroup==='date'?((x.sentAt||'').slice(0,10)||'none'):ctry(x);
+  const gLabel=k=>leadGroup==='date'?(k==='none'?'아직 안 보낸 곳':(()=>{const d=new Date(k+'T00:00:00');return `${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]}) 보냄`;})()):`${FLAG[k]||''} ${k}`;
+  const groups=new Map();for(const x of all){const k=gk(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);}
+  const keys=[...groups.keys()].sort((a,b)=>leadGroup==='date'?(a==='none')-(b==='none')||b.localeCompare(a):groups.get(b).length-groups.get(a).length);
+  const narrowed=!!q||leadFilter!=='전체'||leadDue||keys.length===1;
+  const isOpen=k=>narrowed||(leadOpen[leadGroup+':'+k]??false);
+  const rows=[];
+  for(const k of keys){const g=groups.get(k),open=isOpen(k);
+    const rep=g.filter(x=>['답장 옴','협의 중','샘플 발송','거래 시작'].includes(x.status)).length,due=g.filter(isDue).length,bn=cnt2(g,'메일 반송');
+    rows.push(h('tr',{class:'grp'},h('td',{colspan:5},h('button',{type:'button','aria-expanded':String(open),onclick:()=>{leadOpen[leadGroup+':'+k]=!open;try{localStorage.setItem('olv-lead-open',JSON.stringify(leadOpen));}catch(e){}drawLeads();}},
+      h('span',{class:'chev','aria-hidden':'true',text:'›'}),h('b',{text:gLabel(k)}),h('span',{class:'gn',text:`${num(g.length)}곳`}),
+      h('span',{class:'gt'},rep?h('span',{class:'ok',text:`진행 중 ${rep}`}):null,due?h('span',{class:'hot',text:`오늘 연락 ${due}`}):null,bn?h('span',{text:`반송 ${bn}`}):null)))));
+    if(open)rows.push(...g.map(rowOf));}
+  tb.replaceChildren(...(rows.length?rows
     :[h('tr',{},h('td',{colspan:5,class:'empty',text:L.length?'조건에 맞는 곳이 없어요.':'연락해 볼 네일몰·샵을 추가해 보세요.'}))]));
+  document.querySelectorAll('.seg-g button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===leadGroup)));
   const more=$('leadMore');if(more)more.remove();
-  if(all.length>list.length)tb.closest('.card').after(h('button',{type:'button',id:'leadMore',class:'btn ghost sm lead-more',text:`${num(all.length-list.length)}곳 더 보기`,onclick:()=>{leadShow+=100;drawLeads();}}));
 }
 const cnt2=(arr,st)=>arr.filter(x=>x.status===st).length;
 $('leadSearch').addEventListener('input',e=>{leadQ=e.target.value;leadShow=60;drawLeads();});
+document.querySelectorAll('.seg-g button').forEach(b=>b.addEventListener('click',()=>{leadGroup=b.dataset.g;try{localStorage.setItem('olv-lead-group',leadGroup);}catch(e){}drawLeads();}));
 $('leadStatusSel').addEventListener('change',e=>{leadFilter=e.target.value;leadDue=false;leadShow=60;drawLeads();});
 $('leadCountrySel').addEventListener('change',e=>{leadCountry=e.target.value;leadShow=60;drawLeads();});
 function openLead(x){editingLead=x?x.id:null;formSet($('leadForm'),x||{status:LEAD_ST[0]});
