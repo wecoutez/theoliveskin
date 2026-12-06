@@ -59,6 +59,8 @@ rep('<button type="button" class="pill" id="add-bag" data-i18n="addBag">Add to b
 rep("buy.href = 'checkout.html?qty=' + qty + '&lang=' + current;", "buy.href = 'checkout.html?qty=' + qty;")
 # 구매 버튼 → 한국어 주문서(kr/checkout.html) → 페이앱 결제
 rep('m4:"PayPal · 카드 결제"', 'm4:"페이앱 · 카드 · 계좌이체 · 간편결제"')
+# '한국에서 사랑받고 있어요' 문구는 한국어 사이트에는 넣지 않음 (영어·일본어 사이트에만)
+rep('        <p class="loved"><span aria-hidden="true">♥</span> <span data-i18n="loved">In Korea, it\'s already loved by everyday customers and nail salon owners alike.</span></p>\n', '')
 # 도매는 문의로만 받음 (푸터 · 구매 버튼 아래 링크 → 이메일 보내기 칸)
 rep('<a href="checkout.html" data-i18n="checkout">Checkout</a>', '<a href="checkout.html" data-i18n="checkout">Checkout</a>')  # kr/checkout.html (한국어 주문서)
 rep("var current = 'en';", f"var current = 'en', PRICE_WON = {PRICE_WON};")
