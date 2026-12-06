@@ -340,6 +340,11 @@ a.kpi:hover{transform:translateY(-2px)}
 .status[data-s="샘플 발송"],.status[data-s="협의 중"]{border-color:var(--oil-d);color:var(--oil-d)}
 .status[data-s="거래 시작"]{background:var(--olive);color:#fff;border-color:var(--olive)}
 .status[data-s="보류"]{color:var(--muted)}
+.status[data-s="답장 옴"]{background:#B4532A;color:#fff;border-color:#B4532A}
+.status[data-s="메일 반송"]{color:#B4532A;border-style:dashed}
+.leads-t .lead-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:520px}
+.lead-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.lead-tools input{flex:1 1 220px;min-width:0;height:38px;border:1px solid var(--line,#E6E3DA);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff}
+.lead-more{display:block;margin:12px auto 4px}
 
 @media (max-width:1180px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -607,6 +612,7 @@ a.kpi:hover{transform:translateY(-2px)}
 .leads-t .lead-memo{max-width:340px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leads-t td.due{color:#B4532A;font-weight:600}
 .leads-t .rowbtn{margin-left:4px}
+@media (min-width:641px){.leads-t td:first-child{min-width:280px}}
 @media (max-width:640px){.leads-t,.leads-t tbody{display:block;min-width:0}.leads-t thead{display:none}.leads-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid #F2F1EB}.leads-t tr:last-child{border-bottom:0}.leads-t td{padding:0;border:0}.leads-t td:nth-child(2),.leads-t td:nth-child(4),.leads-t td:nth-child(5){display:none}.leads-t td.t-act{display:flex!important;grid-column:1/-1;gap:14px;justify-content:flex-start}.leads-t .rowbtn{margin:0}.leads-t td.empty{grid-column:1/-1}}
 #leadsSec .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 @media (min-width:901px){.shell>main{padding-top:25.5px}.shell .top{align-items:flex-start}.shell .top-r{margin-top:-1px}}
@@ -813,7 +819,8 @@ a.kpi:hover{transform:translateY(-2px)}
   </section>
   <section id="leadsSec">
     <div class="sec-head"><div><h2>연락해 볼 거래처</h2><p id="leadsSub">연락해 볼 네일몰·샵·유통처</p></div><button type="button" class="btn primary sm" id="addLead">추가</button></div>
-    <div class="filters" id="leadFilters" role="group" aria-label="진행 상태로 거르기" style="margin-bottom:12px"></div>
+    <div class="filters" id="leadFilters" role="group" aria-label="진행 상태로 거르기" style="margin-bottom:8px"></div>
+    <div class="lead-tools"><div class="filters" id="leadCountry" role="group" aria-label="나라로 거르기" style="margin:0"></div><input type="search" id="leadSearch" placeholder="이름 · 이메일 · 메모 찾기" aria-label="거래처 찾기"></div>
     <div class="card editor" id="leadEdit" hidden>
       <div class="ed-h"><h3 id="leadTitle">잠재 거래처</h3><button type="button" class="rowbtn" data-close="leadEdit">닫기</button></div>
       <form id="leadForm" autocomplete="off">
@@ -822,6 +829,8 @@ a.kpi:hover{transform:translateY(-2px)}
         <label class="c2">진행 상태<select name="status"></select></label>
         <label class="c3">사이트·인스타<input name="link" placeholder="https://"></label>
         <label class="c3">연락처·담당자<input name="contact" placeholder="전화, 이메일, 입점 문의 페이지"></label>
+        <label class="c2">나라<input name="country" list="leadCountries" placeholder="예: 미국"></label>
+        <datalist id="leadCountries"><option value="한국"><option value="미국"><option value="호주"><option value="일본"><option value="싱가포르"></datalist>
         <label class="c2">다음 연락일<input name="next" type="date"></label>
         <label class="c4">메모<input name="memo" placeholder="예: 샘플 5병 요청, 도매가 6,000원 제안"></label>
         <div class="actions"><button class="btn primary" type="submit">저장</button></div>
@@ -1413,7 +1422,9 @@ const POST_ST=['아이디어','제작 중','예약됨','게시 완료'];
 const SEED_TYPES=['인플루언서','네일 아티스트','언론·매거진','체험단','기타'];
 const SEED_ST=['후보','연락함','수락','제품 발송','게시 완료','거절'];
 const LEAD_TYPES=['네일 도매몰','네일샵·살롱','편집숍·온라인몰','해외 바이어','기타'];
-const LEAD_ST=['후보','연락함','샘플 발송','협의 중','거래 시작','보류'];
+const LEAD_ST=['후보','연락함','답장 옴','샘플 발송','협의 중','거래 시작','보류','메일 반송'];
+const LEAD_PRIO=['협의 중','답장 옴','샘플 발송','거래 시작','연락함','후보','메일 반송','보류']; // 목록 위에서부터 보여 줄 순서
+const FLAG={'미국':'🇺🇸','호주':'🇦🇺','싱가포르':'🇸🇬','일본':'🇯🇵','한국':'🇰🇷','캐나다':'🇨🇦','영국':'🇬🇧','대만':'🇹🇼','홍콩':'🇭🇰'};
 const seedLeads=()=>[['네일몰','http://www.nailmall.net/'],['네일존','https://m.nailzone.co.kr/'],['네일판다몰','https://nailpandamall.com/'],['네일플레이스','https://nailplace.co.kr/'],['더네일샵','https://www.thenailsharp.com/'],['배배뷰티','https://baebaebeauty.com/'],['백억언니','https://100uksister.com/'],['네일스토어','https://nailstore.co.kr/'],['단지네일','https://www.danjinail.co.kr/'],['천사네일','https://www.1004nail.com/shop/']]
   .map(([name,link],i)=>({id:'lead'+i,type:'네일 도매몰',name,link,status:'후보',contact:'',next:'',memo:''}));
 const MEMBERS=['아란','지선','세실','기타'];
@@ -1829,28 +1840,39 @@ function drawBuyers(){
     return `<tr><td><b>${esc(b.name)}</b></td><td><span class="ch"><i style="background:${col}"></i>${esc(ch)}</span></td><td class="n">${num(b.n)}건</td><td class="n"><b>${num(b.q)}병</b></td><td class="n">${won(b.amt)}</td><td class="n">${won(b.paid)}</td><td>${esc((b.last||'').replace(/-/g,'.'))}</td></tr>`;}).join('')
     :'<tr><td class="empty" colspan="7">아직 주문이 없어요. 주문 탭에서 등록하면 여기 쌓여요.</td></tr>';
 }
-let leadFilter='전체',editingLead=null;
+let leadFilter='전체',leadCountry='전체',leadQ='',leadShow=60,editingLead=null;
 function drawLeads(){
   const tb=$('leadRows');if(!tb)return;const L=mkt.leads||[];
   const cnt=st=>L.filter(x=>x.status===st).length;
-  $('leadsSub').textContent=L.length?`${num(L.length)}곳 · 연락 ${num(L.length-cnt('후보'))} · 거래 시작 ${num(cnt('거래 시작'))}`:'연락해 볼 네일몰·샵·유통처';
-  $('leadFilters').replaceChildren(...['전체',...LEAD_ST].map(f=>h('button',{type:'button',class:'chip','aria-pressed':String(leadFilter===f),
-    text:`${f} ${f==='전체'?L.length:cnt(f)}`,onclick:()=>{leadFilter=f;drawLeads();}})));
-  const td=today(),list=L.filter(x=>leadFilter==='전체'||x.status===leadFilter)
-    .sort((a,b)=>(LEAD_ST.indexOf(b.status)-LEAD_ST.indexOf(a.status))||(a.next||'9').localeCompare(b.next||'9'));
+  const replied=L.filter(x=>x.reply&&x.reply.kind==='사람 회신').length;
+  $('leadsSub').textContent=L.length?`${num(L.length)}곳 · 연락 ${num(L.length-cnt('후보'))} · 답장 ${num(replied)} · 반송 ${num(cnt('메일 반송'))} · 거래 시작 ${num(cnt('거래 시작'))}`:'연락해 볼 네일몰·샵·유통처';
+  const ctry=x=>x.country||'한국';
+  const inC=L.filter(x=>leadCountry==='전체'||ctry(x)===leadCountry);
+  $('leadFilters').replaceChildren(...['전체',...LEAD_ST].filter(f=>f==='전체'||inC.some(x=>x.status===f)||leadFilter===f).map(f=>h('button',{type:'button',class:'chip','aria-pressed':String(leadFilter===f),
+    text:`${f} ${f==='전체'?inC.length:inC.filter(x=>x.status===f).length}`,onclick:()=>{leadFilter=f;leadShow=60;drawLeads();}})));
+  const cs=[...new Set(L.map(ctry))];
+  $('leadCountry').replaceChildren(...(cs.length>1?['전체',...cs]:[]).map(c=>h('button',{type:'button',class:'chip','aria-pressed':String(leadCountry===c),
+    text:`${c==='전체'?'모든 나라':(FLAG[c]||'')+' '+c} ${c==='전체'?L.length:L.filter(x=>ctry(x)===c).length}`,onclick:()=>{leadCountry=c;leadShow=60;drawLeads();}})));
+  const q=leadQ.trim().toLowerCase();
+  const td=today(),all=inC.filter(x=>(leadFilter==='전체'||x.status===leadFilter)&&(!q||[x.name,x.contact,x.memo,x.link].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(LEAD_PRIO.indexOf(a.status)-LEAD_PRIO.indexOf(b.status))||(a.next||'9').localeCompare(b.next||'9')||(b.sentAt||'').localeCompare(a.sentAt||''));
+  const list=all.slice(0,leadShow);
   tb.replaceChildren(...(list.length?list.map(x=>h('tr',{},
-    h('td',{},h('b',{text:x.name})),
+    h('td',{},h('b',{text:x.name}),h('span',{class:'lead-sub',title:x.memo||'',text:[(FLAG[ctry(x)]||'')+' '+ctry(x),x.memo].filter(Boolean).join(' · ')})),
     h('td',{text:x.type||''}),
     h('td',{},h('button',{type:'button',class:'status','data-s':x.status,title:'눌러서 다음 상태로',text:x.status,onclick:()=>{x.status=LEAD_ST[(LEAD_ST.indexOf(x.status)+1)%LEAD_ST.length];mktSave();}})),
-    h('td',{class:'lead-memo',text:[x.contact,x.memo].filter(Boolean).join(' · ')||'–'}),
+    h('td',{class:'lead-memo',title:[x.contact,x.memo].filter(Boolean).join(' · '),text:x.contact||x.memo||'–'}),
     h('td',{class:x.next&&x.next<=td&&x.status!=='거래 시작'?'due':'',text:x.next?x.next.slice(5).replace('-','.'):'–'}),
     h('td',{class:'t-act',style:'white-space:nowrap;text-align:right'},
       x.link&&h('a',{class:'rowbtn',href:safeUrl(x.link),target:'_blank',rel:'noopener',text:'사이트'}),
       h('button',{type:'button',class:'rowbtn',text:'주문 등록',onclick:()=>{go('orders');const f=$('orderForm');f.elements.buyer.value=x.name;const ch=f.elements.channel;if(x.type==='네일샵·살롱'||x.type==='네일 도매몰')ch.value='네일샵·살롱';else if(x.type==='편집숍·온라인몰')ch.value='온라인';$('add').scrollIntoView({behavior:'smooth'});f.elements.qty.focus({preventScroll:true});}}),
       h('button',{type:'button',class:'rowbtn',text:'고치기',onclick:()=>openLead(x)}),
       h('button',{type:'button',class:'rowbtn del',text:'지우기',onclick:()=>{if(!confirm(`"${x.name}"을(를) 지울까요?`))return;mkt.leads=L.filter(y=>y.id!==x.id);mktSave();}}))))
-    :[h('tr',{},h('td',{colspan:6,class:'empty',text:L.length?'이 상태인 곳이 없어요.':'연락해 볼 네일몰·샵을 추가해 보세요.'}))]));
+    :[h('tr',{},h('td',{colspan:6,class:'empty',text:L.length?'조건에 맞는 곳이 없어요.':'연락해 볼 네일몰·샵을 추가해 보세요.'}))]));
+  const more=$('leadMore');if(more)more.remove();
+  if(all.length>list.length)tb.closest('.card').after(h('button',{type:'button',id:'leadMore',class:'btn ghost sm lead-more',text:`${num(all.length-list.length)}곳 더 보기`,onclick:()=>{leadShow+=100;drawLeads();}}));
 }
+$('leadSearch').addEventListener('input',e=>{leadQ=e.target.value;leadShow=60;drawLeads();});
 function openLead(x){editingLead=x?x.id:null;formSet($('leadForm'),x||{type:LEAD_TYPES[0],status:LEAD_ST[0]});
   $('leadTitle').textContent=x?`${x.name} 고치기`:'잠재 거래처 추가';openEditor('leadEdit');}
 $('addLead').onclick=()=>openLead(null);
