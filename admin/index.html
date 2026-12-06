@@ -343,7 +343,15 @@ a.kpi:hover{transform:translateY(-2px)}
 .status[data-s="답장 옴"]{background:#B4532A;color:#fff;border-color:#B4532A}
 .status[data-s="메일 반송"]{color:#B4532A;border-style:dashed}
 .leads-t .lead-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:520px}
-.lead-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.lead-tools input{flex:1 1 220px;min-width:0;height:38px;border:1px solid var(--line,#E6E3DA);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff}
+.lead-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.lead-tools input,.lead-tools select{height:40px;border:1px solid #E6E3DA;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:inherit}
+.lead-tools select{flex:0 0 auto;width:auto!important;margin:0!important;padding-right:28px}.lead-tools input{flex:1 1 220px;width:auto!important;min-width:0;margin:0!important}
+.lead-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.lead-kpis button{all:unset;cursor:pointer;background:#fff;border:1px solid #EEECE4;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.lead-kpis button:hover{border-color:#CFCBBE}.lead-kpis button[aria-pressed="true"]{border-color:var(--olive,#4B5728);box-shadow:inset 0 0 0 1px var(--olive,#4B5728)}
+.lead-kpis small{font-size:12px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lead-kpis b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.lead-kpis .hot b{color:#B4532A}
+@media (max-width:640px){.lead-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.lead-kpis button:nth-child(n+4){display:none}.lead-tools select{flex:1 1 40%}}
 .lead-more{display:block;margin:12px auto 4px}
 
 @media (max-width:1180px){
@@ -523,6 +531,12 @@ a.kpi:hover{transform:translateY(-2px)}
 .buyers-t td b{font-weight:600}
 .buyers-t .ch{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.buyers-t .ch i{width:8px;height:8px;border-radius:50%}
 .buyers-t .empty{text-align:center;opacity:.6;padding:22px}
+tfoot tr.paid td{color:var(--olive,#4B5728);font-weight:600;border-top:1px dashed #DAD6C8}tfoot tr.unpaid td{color:#B4532A}
+#buyersRows tr.pick{cursor:pointer}#buyersRows tr.pick:hover td{background:#FAF9F4}#buyersRows tr.on td{background:#F4F2EA}
+#buyersRows .b-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:400}
+.b-orders{margin-top:14px;border-top:1px solid #EEECE4;padding-top:12px}.b-orders h4{margin:0 0 8px;font-size:13px;font-weight:600;opacity:.7}
+.b-orders li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid #F2F1EB;font-size:14px;font-variant-numeric:tabular-nums}.b-orders li:last-child{border-bottom:0}
+.b-orders ul{list-style:none;margin:0;padding:0}.b-orders .d{opacity:.65;min-width:74px}.b-orders .sp{flex:1}
 @media (max-width:640px){.buyers-t th:nth-child(2),.buyers-t td:nth-child(2),.buyers-t th:nth-child(6),.buyers-t td:nth-child(6),.buyers-t th:nth-child(7),.buyers-t td:nth-child(7){display:none}}
 
 /* 마일스톤 */
@@ -612,7 +626,7 @@ a.kpi:hover{transform:translateY(-2px)}
 .leads-t .lead-memo{max-width:340px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leads-t td.due{color:#B4532A;font-weight:600}
 .leads-t .rowbtn{margin-left:4px}
-@media (min-width:641px){.leads-t td:first-child{min-width:280px}}
+@media (min-width:641px){.leads-t td:first-child{min-width:220px}.leads-t td:nth-child(2){white-space:nowrap}.leads-t .lead-memo{max-width:230px}}
 @media (max-width:640px){.leads-t,.leads-t tbody{display:block;min-width:0}.leads-t thead{display:none}.leads-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:14px 16px;border-bottom:1px solid #F2F1EB}.leads-t tr:last-child{border-bottom:0}.leads-t td{padding:0;border:0}.leads-t td:nth-child(2),.leads-t td:nth-child(4),.leads-t td:nth-child(5){display:none}.leads-t td.t-act{display:flex!important;grid-column:1/-1;gap:14px;justify-content:flex-start}.leads-t .rowbtn{margin:0}.leads-t td.empty{grid-column:1/-1}}
 #leadsSec .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 @media (min-width:901px){.shell>main{padding-top:25.5px}.shell .top{align-items:flex-start}.shell .top-r{margin-top:-1px}}
@@ -813,19 +827,38 @@ a.kpi:hover{transform:translateY(-2px)}
   <div class="view" data-view="leads" hidden>
   <section id="buyersSec">
     <div class="sec-head"><div><h2>거래 중인 곳</h2><p id="buyersSub">누가 얼마나 주문했는지</p></div></div>
+    <div class="card editor" id="buyerEdit" hidden>
+      <div class="ed-h"><h3 id="buyerTitle">거래처 정보</h3><button type="button" class="rowbtn" data-close="buyerEdit">닫기</button></div>
+      <form id="buyerForm" autocomplete="off">
+        <label class="c3">이름<input name="name" required></label>
+        <label class="c3">바이어 이름<input name="person" placeholder="예: 김○○ 원장, Gerard"></label>
+        <label class="c2">전화번호<input name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000"></label>
+        <label class="c2">이메일·인스타<input name="email" placeholder="연락할 곳"></label>
+        <label class="c2">다음 연락일<input name="next" type="date"></label>
+        <label class="c6">주소·배송지<input name="address"></label>
+        <label class="c6">메모<input name="memo" placeholder="예: 매달 10병, 계산서 발행 필요"></label>
+        <div class="actions"><span class="msg" id="buyerMsg" role="status"></span><button class="btn primary" type="submit">저장</button></div>
+      </form>
+      <div class="b-orders"><h4 id="buyerOrdersH">주문</h4><ul id="buyerOrders"></ul></div>
+    </div>
     <div class="card" style="padding:0;overflow:hidden"><div class="table-wrap"><table class="buyers-t">
       <thead><tr><th>주문한 곳·사람</th><th>판매 경로</th><th style="text-align:right">주문</th><th style="text-align:right">병 수</th><th style="text-align:right">금액</th><th style="text-align:right">입금 받음</th><th>마지막 주문</th></tr></thead>
       <tbody id="buyersRows"></tbody></table></div></div>
   </section>
   <section id="leadsSec">
     <div class="sec-head"><div><h2>연락해 볼 거래처</h2><p id="leadsSub">연락해 볼 네일몰·샵·유통처</p></div><button type="button" class="btn primary sm" id="addLead">추가</button></div>
-    <div class="filters" id="leadFilters" role="group" aria-label="진행 상태로 거르기" style="margin-bottom:8px"></div>
-    <div class="lead-tools"><div class="filters" id="leadCountry" role="group" aria-label="나라로 거르기" style="margin:0"></div><input type="search" id="leadSearch" placeholder="이름 · 이메일 · 메모 찾기" aria-label="거래처 찾기"></div>
+    <div class="lead-kpis" id="leadKpis" role="group" aria-label="한눈에 보기"></div>
+    <div class="lead-tools">
+      <select id="leadStatusSel" aria-label="진행 상태"></select>
+      <select id="leadCountrySel" aria-label="나라"></select>
+      <input type="search" id="leadSearch" placeholder="이름 · 바이어 · 이메일 · 메모 찾기" aria-label="거래처 찾기">
+    </div>
     <div class="card editor" id="leadEdit" hidden>
       <div class="ed-h"><h3 id="leadTitle">잠재 거래처</h3><button type="button" class="rowbtn" data-close="leadEdit">닫기</button></div>
       <form id="leadForm" autocomplete="off">
         <label class="c2">유형<select name="type"></select></label>
         <label class="c2">이름<input name="name" required placeholder="예: 네일몰, 청담 ○○네일"></label>
+        <label class="c2">바이어 이름<input name="buyer" placeholder="예: Gerard, 김○○ 실장"></label>
         <label class="c2">진행 상태<select name="status"></select></label>
         <label class="c3">사이트·인스타<input name="link" placeholder="https://"></label>
         <label class="c3">연락처·담당자<input name="contact" placeholder="전화, 이메일, 입점 문의 페이지"></label>
@@ -1320,7 +1353,9 @@ function render(){
     const c=(txt,span,numCls)=>{const td=document.createElement('td');td.textContent=txt;if(span)td.colSpan=span;if(numCls)td.className='num';tr.append(td);};
     c(label,3);c(num(q)+'병',0,1);c(won(m),0,1);c(`${arr.length}건`,4);tf.append(tr);};
   if(state.orders.length){addTotal(state.filter==='전체'?'합계':`${state.filter} 합계`,list);
-    if(state.filter!=='전체')addTotal('전체 합계',state.orders,'all');}
+    if(state.filter!=='전체')addTotal('전체 합계',state.orders,'all');
+    addTotal('입금 받은 금액 (입금 완료 · 전달 완료)',state.orders.filter(o=>o.status==='입금 완료'||o.status==='전달 완료'),'paid');
+    addTotal('입금 대기 (주문받음)',state.orders.filter(o=>o.status==='주문받음'),'unpaid');}
   const sf=$('settingsForm');
   if(!sf.contains(document.activeElement))for(const k of Object.keys(DEFAULTS))sf.elements[k].value=s[k]??'';
 }
@@ -1391,7 +1426,7 @@ function go(v){
 }
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 $('todayStr').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
-document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)$(c.dataset.close).hidden=true;});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$(c.dataset.close).hidden=true;if(c.dataset.close==='buyerEdit')drawBuyers();}});
 
 /* ===================== 마케팅 (연간 플랜 · 채널 · SNS · 시딩) ===================== */
 const h=(tag,p,...kids)=>{const e=document.createElement(tag);
@@ -1481,7 +1516,7 @@ const seedMilestones=()=>[
   ['2026-12-01','카카오톡 선물하기 입점','판매'],['2026-12-15','홀리데이 기프트 캠페인 시작','프로모션'],['2027-01-15','재구매 쿠폰(CRM) 발송','판매'],
   ['2027-03-02','네일샵 B2B 2차 오더','판매'],['2027-05-01','가정의 달 선물 세트 출시','프로모션'],['2027-09-01','런칭 1주년 · 다음 해 플랜','런칭']
 ].map(([date,title,tag])=>({id:uid(),date,title,tag,done:false}));
-const mktSeed=()=>({v:1,planStart:'2026-10',plan:seedPlan(),channels:seedChannels(),accounts:seedAccounts(),posts:[],seeding:[],milestones:seedMilestones(),leads:seedLeads()});
+const mktSeed=()=>({v:1,planStart:'2026-10',plan:seedPlan(),channels:seedChannels(),accounts:seedAccounts(),posts:[],seeding:[],milestones:seedMilestones(),leads:seedLeads(),buyers:{}});
 function mktNorm(m){const d=mktSeed();m=m&&typeof m==='object'?m:{};
   for(const k of Object.keys(d))if(m[k]==null||typeof m[k]!==typeof d[k]||Array.isArray(m[k])!==Array.isArray(d[k]))m[k]=d[k];
   // 한 번만 적용하는 데이터 업데이트
@@ -1833,32 +1868,77 @@ function drawBuyers(){
   const m=new Map();
   for(const o of state.orders){const k=(o.buyer||'').trim()||'(이름 없음)',q=+o.qty||0,amt=q*(+o.price||0);
     const b=m.get(k)||{name:k,n:0,q:0,amt:0,paid:0,last:'',ch:{}};
-    b.n++;b.q+=q;b.amt+=amt;if(o.status!=='주문받음')b.paid+=amt;if((o.date||'')>b.last)b.last=o.date||'';b.ch[chOf(o)]=(b.ch[chOf(o)]||0)+q;m.set(k,b);}
+    b.n++;b.q+=q;b.amt+=amt;if(o.phone&&(o.date||'')>=(b.pd||'')){b.phone=o.phone;b.pd=o.date||'';}if(o.status!=='주문받음')b.paid+=amt;if((o.date||'')>b.last)b.last=o.date||'';b.ch[chOf(o)]=(b.ch[chOf(o)]||0)+q;m.set(k,b);}
   const list=[...m.values()].sort((a,b)=>b.q-a.q||b.amt-a.amt);
   $('buyersSub').textContent=list.length?`${num(list.length)}곳·명 · 병 수 많은 순`:'누가 얼마나 주문했는지';
   tb.innerHTML=list.length?list.map(b=>{const ch=Object.entries(b.ch).sort((x,y)=>y[1]-x[1])[0][0];const col=CH_COL[(CHANNELS.find(c=>c[0]===ch)||[])[1]]||'#999';
-    return `<tr><td><b>${esc(b.name)}</b></td><td><span class="ch"><i style="background:${col}"></i>${esc(ch)}</span></td><td class="n">${num(b.n)}건</td><td class="n"><b>${num(b.q)}병</b></td><td class="n">${won(b.amt)}</td><td class="n">${won(b.paid)}</td><td>${esc((b.last||'').replace(/-/g,'.'))}</td></tr>`;}).join('')
+    const pf=(mkt.buyers||{})[b.name]||{},sub=[pf.person,pf.phone||b.phone,pf.memo].filter(Boolean).join(' · ');
+    return `<tr class="pick${editingBuyer===b.name&&!$('buyerEdit').hidden?' on':''}" tabindex="0" data-buyer="${esc(b.name)}" title="눌러서 정보·주문 고치기"><td><b>${esc(b.name)}</b>${sub?`<span class="b-sub">${esc(sub)}</span>`:''}</td><td><span class="ch"><i style="background:${col}"></i>${esc(ch)}</span></td><td class="n">${num(b.n)}건</td><td class="n"><b>${num(b.q)}병</b></td><td class="n">${won(b.amt)}</td><td class="n">${won(b.paid)}</td><td>${esc((b.last||'').replace(/-/g,'.'))}</td></tr>`;}).join('')
     :'<tr><td class="empty" colspan="7">아직 주문이 없어요. 주문 탭에서 등록하면 여기 쌓여요.</td></tr>';
+  if(editingBuyer&&!$('buyerEdit').hidden)drawBuyerOrders();
 }
-let leadFilter='전체',leadCountry='전체',leadQ='',leadShow=60,editingLead=null;
+/* 거래 중인 곳: 줄을 누르면 정보(담당자·연락처·주소·메모) 와 그 곳의 주문을 고칠 수 있음
+   정보는 마케팅 데이터(mkt.buyers)에, 이름을 바꾸면 그 곳의 주문 전체 이름도 같이 바꿈 */
+let editingBuyer=null;
+const buyerOrders=name=>state.orders.filter(o=>((o.buyer||'').trim()||'(이름 없음)')===name).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+function openBuyer(name){
+  editingBuyer=name;const pf=(mkt.buyers||{})[name]||{},os=buyerOrders(name);
+  formSet($('buyerForm'),{name,person:pf.person,phone:pf.phone||(os.find(o=>o.phone)||{}).phone||'',email:pf.email,next:pf.next,address:pf.address,memo:pf.memo});
+  $('buyerTitle').textContent=`${name} 정보`;$('buyerMsg').textContent='';
+  drawBuyerOrders();openEditor('buyerEdit');drawBuyers();
+}
+function drawBuyerOrders(){
+  const os=buyerOrders(editingBuyer);$('buyerOrdersH').textContent=`주문 ${num(os.length)}건 · 상태를 누르면 다음 단계로`;
+  $('buyerOrders').replaceChildren(...os.map(o=>h('li',{},
+    h('span',{class:'d',text:(o.date||'').replace(/-/g,'.')}),
+    h('span',{text:`${num(+o.qty||0)}병 · ${won((+o.qty||0)*(+o.price||0))}`}),
+    h('span',{class:'sp'}),
+    h('button',{type:'button',class:'status','data-s':o.status,text:o.status,onclick:()=>advance(o)}),
+    h('button',{type:'button',class:'rowbtn',text:'고치기',onclick:()=>startEdit(o)}))));
+}
+$('buyersRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-buyer]');if(tr)openBuyer(tr.dataset.buyer);});
+$('buyersRows').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const tr=e.target.closest('tr[data-buyer]');if(tr){e.preventDefault();openBuyer(tr.dataset.buyer);}});
+$('buyerForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();const d=formGet(ev.target),old=editingBuyer;if(!d.name||!old)return;
+  const {name,...info}=d;mkt.buyers=mkt.buyers||{};
+  if(name!==old){
+    const os=buyerOrders(old).filter(o=>o.buyer!=null);
+    if(os.length&&!confirm(`"${old}" 주문 ${os.length}건의 이름을 "${name}"(으)로 바꿀까요?`))return;
+    $('buyerMsg').textContent='이름 바꾸는 중…';
+    try{for(const o of os){const {id,...rest}=o;await saveOrder({...rest,buyer:name},id);}}
+    catch(e){$('buyerMsg').textContent='일부 주문 이름을 못 바꿨어요. 잠시 뒤 다시 저장해 주세요.';return;}
+    delete mkt.buyers[old];
+  }
+  mkt.buyers[name]={...(mkt.buyers[name]||{}),...info};editingBuyer=name;
+  $('buyerTitle').textContent=`${name} 정보`;mktSave();drawBuyers();flash('buyerMsg','저장했어요.');
+});
+let leadFilter='전체',leadCountry='전체',leadQ='',leadShow=60,leadDue=false,editingLead=null;
 function drawLeads(){
   const tb=$('leadRows');if(!tb)return;const L=mkt.leads||[];
   const cnt=st=>L.filter(x=>x.status===st).length;
-  const replied=L.filter(x=>x.reply&&x.reply.kind==='사람 회신').length;
-  $('leadsSub').textContent=L.length?`${num(L.length)}곳 · 연락 ${num(L.length-cnt('후보'))} · 답장 ${num(replied)} · 반송 ${num(cnt('메일 반송'))} · 거래 시작 ${num(cnt('거래 시작'))}`:'연락해 볼 네일몰·샵·유통처';
-  const ctry=x=>x.country||'한국';
+  const ctry=x=>x.country||'한국',td=today();
+  const isDue=x=>x.next&&x.next<=td&&!['거래 시작','보류','메일 반송'].includes(x.status);
   const inC=L.filter(x=>leadCountry==='전체'||ctry(x)===leadCountry);
-  $('leadFilters').replaceChildren(...['전체',...LEAD_ST].filter(f=>f==='전체'||inC.some(x=>x.status===f)||leadFilter===f).map(f=>h('button',{type:'button',class:'chip','aria-pressed':String(leadFilter===f),
-    text:`${f} ${f==='전체'?inC.length:inC.filter(x=>x.status===f).length}`,onclick:()=>{leadFilter=f;leadShow=60;drawLeads();}})));
-  const cs=[...new Set(L.map(ctry))];
-  $('leadCountry').replaceChildren(...(cs.length>1?['전체',...cs]:[]).map(c=>h('button',{type:'button',class:'chip','aria-pressed':String(leadCountry===c),
-    text:`${c==='전체'?'모든 나라':(FLAG[c]||'')+' '+c} ${c==='전체'?L.length:L.filter(x=>ctry(x)===c).length}`,onclick:()=>{leadCountry=c;leadShow=60;drawLeads();}})));
+  $('leadsSub').textContent=L.length?`${num(L.length)}곳 · 상태를 누르면 다음 단계로`:'연락해 볼 네일몰·샵·유통처';
+  // 한눈에 보기: 누르면 그 조건으로 거름
+  const kp=[['전체',inC.length,()=>{leadFilter='전체';leadDue=false;}],
+    ['오늘 연락할 곳',inC.filter(isDue).length,()=>{leadFilter='전체';leadDue=true;},'hot',leadDue],
+    ['답장 · 협의',inC.filter(x=>['답장 옴','협의 중','샘플 발송'].includes(x.status)).length,()=>{leadFilter='답장·협의';leadDue=false;}],
+    ['연락함 · 답 기다림',cnt2(inC,'연락함'),()=>{leadFilter='연락함';leadDue=false;}],
+    ['메일 반송',cnt2(inC,'메일 반송'),()=>{leadFilter='메일 반송';leadDue=false;}]];
+  $('leadKpis').replaceChildren(...kp.map(([t,n,fn,cls,on])=>h('button',{type:'button',class:cls||'','aria-pressed':String(on!=null?on:(!leadDue&&(t===leadFilter||(t==='답장 · 협의'&&leadFilter==='답장·협의')||(t==='연락함 · 답 기다림'&&leadFilter==='연락함')))),
+    onclick:()=>{fn();leadShow=60;drawLeads();}},h('small',{text:t}),h('b',{text:num(n)}))));
+  const ss=$('leadStatusSel'),cs=$('leadCountrySel');
+  ss.replaceChildren(...['전체','답장·협의',...LEAD_ST].filter(f=>['전체','답장·협의'].includes(f)||inC.some(x=>x.status===f)||leadFilter===f)
+    .map(f=>h('option',{value:f,text:f==='전체'?`모든 상태 (${inC.length})`:f==='답장·협의'?'답장 · 협의 · 샘플':`${f} (${cnt2(inC,f)})`})));ss.value=leadFilter;
+  const countries=[...new Set(L.map(ctry))];
+  cs.replaceChildren(...['전체',...countries].map(c=>h('option',{value:c,text:c==='전체'?`모든 나라 (${L.length})`:`${FLAG[c]||''} ${c} (${L.filter(x=>ctry(x)===c).length})`})));cs.value=leadCountry;cs.hidden=countries.length<2;
   const q=leadQ.trim().toLowerCase();
-  const td=today(),all=inC.filter(x=>(leadFilter==='전체'||x.status===leadFilter)&&(!q||[x.name,x.contact,x.memo,x.link].join(' ').toLowerCase().includes(q)))
+  const all=inC.filter(x=>(leadFilter==='전체'||(leadFilter==='답장·협의'?['답장 옴','협의 중','샘플 발송'].includes(x.status):x.status===leadFilter))&&(!leadDue||isDue(x))&&(!q||[x.name,x.buyer,x.contact,x.memo,x.link].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>(LEAD_PRIO.indexOf(a.status)-LEAD_PRIO.indexOf(b.status))||(a.next||'9').localeCompare(b.next||'9')||(b.sentAt||'').localeCompare(a.sentAt||''));
   const list=all.slice(0,leadShow);
   tb.replaceChildren(...(list.length?list.map(x=>h('tr',{},
-    h('td',{},h('b',{text:x.name}),h('span',{class:'lead-sub',title:x.memo||'',text:[(FLAG[ctry(x)]||'')+' '+ctry(x),x.memo].filter(Boolean).join(' · ')})),
+    h('td',{},h('b',{text:x.name}),h('span',{class:'lead-sub',title:x.memo||'',text:[(FLAG[ctry(x)]||'')+' '+ctry(x),x.buyer&&'바이어 '+x.buyer,x.memo].filter(Boolean).join(' · ')})),
     h('td',{text:x.type||''}),
     h('td',{},h('button',{type:'button',class:'status','data-s':x.status,title:'눌러서 다음 상태로',text:x.status,onclick:()=>{x.status=LEAD_ST[(LEAD_ST.indexOf(x.status)+1)%LEAD_ST.length];mktSave();}})),
     h('td',{class:'lead-memo',title:[x.contact,x.memo].filter(Boolean).join(' · '),text:x.contact||x.memo||'–'}),
@@ -1872,7 +1952,10 @@ function drawLeads(){
   const more=$('leadMore');if(more)more.remove();
   if(all.length>list.length)tb.closest('.card').after(h('button',{type:'button',id:'leadMore',class:'btn ghost sm lead-more',text:`${num(all.length-list.length)}곳 더 보기`,onclick:()=>{leadShow+=100;drawLeads();}}));
 }
+const cnt2=(arr,st)=>arr.filter(x=>x.status===st).length;
 $('leadSearch').addEventListener('input',e=>{leadQ=e.target.value;leadShow=60;drawLeads();});
+$('leadStatusSel').addEventListener('change',e=>{leadFilter=e.target.value;leadDue=false;leadShow=60;drawLeads();});
+$('leadCountrySel').addEventListener('change',e=>{leadCountry=e.target.value;leadShow=60;drawLeads();});
 function openLead(x){editingLead=x?x.id:null;formSet($('leadForm'),x||{type:LEAD_TYPES[0],status:LEAD_ST[0]});
   $('leadTitle').textContent=x?`${x.name} 고치기`:'잠재 거래처 추가';openEditor('leadEdit');}
 $('addLead').onclick=()=>openLead(null);
@@ -2120,7 +2203,7 @@ async function refresh(){
   catch(e){if(e?.error==='no_admin_key')return;if(e?.error==='auth'||e?.error==='locked')lockOut($('lockMsg').textContent||'다시 비밀번호를 넣어 주세요.');else showError(e);}}
 
 /* 비밀번호는 코드에 없음. 아래는 비밀번호를 거꾸로 알아낼 수 없는 확인값만 있음 → 맞는지 즉시 판단 */
-const PW_SALT='6tGZ8M6q4WbhV3E8O70xmQ==', PW_CHECK='q5+UBqTycGCSZBMqGQ0e4oPzM0u4+f1ige1g5FYPcxM=';
+const PW_SALT='0IR1ZeueXFTwXly7bDNW8Q==', PW_CHECK='+jMtXcV1aefwooReIFMRC5FAGpS1yqhB+zBfi0jPRG4=';
 async function pwOk(pw){try{const u=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   const v=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u(PW_SALT),iterations:150000},base,256));
