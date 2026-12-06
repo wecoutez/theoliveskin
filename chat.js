@@ -8,7 +8,7 @@
    한국어 페이지에 "카카오톡으로 상담하기" 버튼이 보여요.
    ===================================================================== */
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbxmSmlmpWncaSchQgttNbCoqv7g3kaGwrdwCcmeqUxUf2DQaEoI_VnuC5QMCdn7ee9Wsw/exec'; // checkout.html 의 ORDER_API 와 같음
+  var API = 'https://script.google.com/macros/s/AKfycbzJEptWG0-nQ8rsBMArVh3I1vkcissvWY6NVUVmPNzAObLgkVMZJVkjVdF5U422U2SJRQ/exec'; // checkout.html 의 ORDER_API 와 같음
   var KAKAO = '';                       // 카카오톡 채널 1:1 채팅 링크 (비워 두면 안 보임)
 
   function lang() { var l = document.documentElement.lang; return l === 'ko' || l === 'ja' ? l : 'en'; }
