@@ -38,7 +38,7 @@ rep('<meta name="description" content="Olive Skin Glow Drop — a healing daily 
     f'<link rel="canonical" href="{SITE}/ja/">' + HREFLANG)
 
 # ja/ 폴더에서 이미지·영상·스크립트 경로가 맞도록
-for attr, n in (("src", 17), ("data-src", 3), ("poster", 1)):
+for attr, n in (("src", 20), ("data-src", 4), ("poster", 1)):
     rep(f' {attr}="images/', f' {attr}="../images/', n)
 rep('<script src="analytics.js" defer></script>', '<script src="../analytics.js" defer></script>')
 s, n = re.subn(r'<script src="chat\.js\?v=(\d+)" defer></script>', r'<script src="../chat.js?v=\1" defer></script>', s, count=1)
