@@ -513,6 +513,41 @@ main p,main li,main dd,main dt{line-height:1.7}
 .buybar .pill{flex:0 0 auto;min-width:150px;justify-content:center}
 .bb-on .osc{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media print{.buybar{display:none}}
+
+/* ===== 제안서 기반 보강: 사용감·향 띠 / 제조사 / 살롱·스파 ===== */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin:0 0 10px}
+.texture{position:relative;min-height:clamp(380px,46vw,560px);display:flex;align-items:center;background:#16140C;color:#F6F1EA;overflow:hidden}
+.texture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.texture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,8,.82) 0%,rgba(18,16,8,.55) 45%,rgba(18,16,8,0) 75%)}
+.tx-in{position:relative;z-index:1;width:100%}
+.texture .eyebrow{color:#E3C97A}
+.texture h2{font-family:var(--sans);font-weight:700;color:#F6F1EA;margin:0 0 18px;max-width:12em}
+.tx-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:26em}
+.tx-list li{font-size:16px;line-height:1.6;color:#E9E3D6}
+.tx-list b{display:block;color:#E3C97A;font-weight:600}
+.maker{padding-block:var(--sec) 0}
+.maker h2{font-family:var(--sans);font-weight:700;color:var(--ink);margin:0 0 clamp(20px,3vw,32px)}
+.mk-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--gap)}
+.mk-card{border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.mk-mm{background:#5A6236;color:#F6F1EA}
+.mk-cx{background:#2B2E18;color:#F6F1EA}
+.mk-name{display:block;font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:.02em;line-height:1.1}
+.mk-sub{margin:8px 0 18px;font-size:16px;color:#D9D3BF}
+.mk-time{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mk-time li{display:grid;grid-template-columns:56px 1fr;font-size:16px}
+.mk-time b{color:#E3C97A;font-weight:700}
+.mk-big{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.25;margin-bottom:20px}
+.mk-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.mk-stats div{border-top:2px solid #E3C97A;padding-top:12px}
+.mk-stats b{display:block;font-size:clamp(26px,3vw,40px);font-weight:700;line-height:1.1}
+.mk-stats span{font-size:16px;color:#D9D3BF}
+.salons{padding-block:var(--sec) 0;display:grid;grid-template-columns:1.1fr 1fr;gap:calc(var(--gap) * 2);align-items:center}
+.salons>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+.salons h2{font-family:var(--sans);font-weight:700;color:var(--ink);margin:0 0 18px}
+.sl-steps{list-style:none;counter-reset:sl;margin:0 0 24px;padding:0;display:grid;gap:10px}
+.sl-steps li{counter-increment:sl;position:relative;padding:12px 16px 12px 52px;background:var(--white);border-radius:12px;font-size:16px;line-height:1.5;color:var(--ink)}
+.sl-steps li::before{content:counter(sl);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--olive);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+@media (max-width:760px){.mk-grid,.salons{grid-template-columns:1fr}.texture::after{background:linear-gradient(0deg,rgba(18,16,8,.88) 0%,rgba(18,16,8,.6) 55%,rgba(18,16,8,.1) 100%)}.texture{align-items:flex-end;padding-block:48px}.texture>img{object-position:75% 30%}}
 </style>
 <script>
 /* 새로고침해도 항상 맨 위에서 시작 (주소에 #가 붙은 경우만 예외) */
@@ -521,7 +556,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
   addEventListener('pageshow',e=>{if(e.persisted)window.scrollTo(0,0);});}
 </script>
 <script src="analytics.js" defer></script>
-<script src="chat.js?v=202612191" defer></script>
+<script src="chat.js?v=202612192" defer></script>
 </head>
 <body>
 
@@ -572,6 +607,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
           <button type="button" class="cut" aria-pressed="true" data-src="images/cutout.webp" data-alt="altCutout" data-cut="1"><img src="images/cutout.webp" width="565" height="1380" alt=""></button>
           <button type="button" aria-pressed="false" data-src="images/ledge.webp" data-alt="altLedge"><img src="images/ledge.webp" width="430" height="575" alt=""></button>
           <button type="button" aria-pressed="false" data-src="images/poster2.webp" data-alt="altPoster"><img src="images/poster2.webp" width="430" height="575" alt=""></button>
+          <button type="button" aria-pressed="false" data-src="images/hand-dropper.webp" data-alt="altHandDropper"><img src="images/hand-dropper.webp" width="1000" height="1606" alt="" loading="lazy"></button>
         </div>
         <figure class="main-img is-cutout" id="main-fig"><img id="main-img" src="images/cutout.webp" width="565" height="1380" alt="Glow Drop 15ml dropper bottle with a green label"></figure>
       </div>
@@ -585,7 +621,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
           <li><b data-i18n="f2t">Sinks in fast</b><span data-i18n="f2d">Light and never greasy.</span></li>
           <li><b data-i18n="f3t">Nails to elbows</b><span data-i18n="f3d">Cuticles, hands, knees and heels, anywhere that feels dry.</span></li>
           <li><b data-i18n="f4t">Made by the COSMAX group</b><span data-i18n="f4d">By Mix and Match, its nail care specialist.</span></li>
-          <li><b data-i18n="f5t">Soft water lily scent</b><span data-i18n="f5d">A light floral, refined over several rounds of development.</span></li>
+          <li><b data-i18n="f5t">Soft floral scent</b><span data-i18n="f5d">A soft floral inspired by the water lily.</span></li>
         </ul>
         <p class="loved"><span aria-hidden="true">♥</span> <span data-i18n="loved">In Korea, it's already loved by everyday customers and nail salon owners alike.</span></p>
         <div class="qty-row">
@@ -637,7 +673,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
           <details id="scent">
             <summary data-i18n="accScent">Scent</summary>
             <div class="panel-body ingr">
-              <p><b data-i18n="sc1t">Soft water lily floral</b><span data-i18n="sc1d">A clean, gentle floral refined over several rounds of development. Light enough for everyday use and for the finish of a salon service.</span></p>
+              <p><b data-i18n="sc1t">Inspired by the water lily</b><span data-i18n="sc1d">A soft, clean floral refined over several rounds of development. Light enough for everyday use and for the finish of a salon service.</span></p>
               <p><b data-i18n="sc2t">For sensitive skin</b><span data-i18n="sc2d">Contains fragrance. If your skin is sensitive, try a little on a small area first and stop if it gets irritated.</span></p>
             </div>
           </details>
@@ -649,11 +685,49 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
                 <dt data-i18n="dFor">For</dt><dd data-i18n="dForV">Nails, cuticles, hands, elbows, knees, heels</dd>
                 <dt data-i18n="dMaker">Made by</dt><dd data-i18n="dMakerV">Mix and Match, the nail care division of COSMAX</dd>
                 <dt data-i18n="dOrigin">Made in</dt><dd data-i18n="dOriginV">Korea</dd>
+                <dt data-i18n="dShelf">Shelf life (unopened)</dt><dd data-i18n="dShelfV">2 years</dd>
                 <dt data-i18n="dPao">After opening</dt><dd data-i18n="dPaoV">Use within 12 months</dd>
-                <dt data-i18n="dScent">Scent</dt><dd data-i18n="dScentV">Soft water lily floral</dd>
+                <dt data-i18n="dScent">Scent</dt><dd data-i18n="dScentV">Soft floral inspired by the water lily</dd>
               </dl>
             </div>
           </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="texture" aria-labelledby="tx-h">
+    <img src="images/texture-drop.webp" width="1600" height="1131" loading="lazy" alt="A drop of golden Glow Drop oil falling from a glass dropper" data-i18n-alt="altTexture">
+    <div class="wrap tx-in">
+      <p class="eyebrow" data-i18n="txK">Texture &amp; scent</p>
+      <h2 id="tx-h">Glow, drop by drop</h2>
+      <ul class="tx-list">
+        <li><b data-i18n="tx1t">Texture</b><span data-i18n="tx1d">Sinks in fast, never sticky.</span></li>
+        <li><b data-i18n="tx2t">Scent</b><span data-i18n="tx2d">A soft floral inspired by the water lily.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="maker wrap" aria-labelledby="mk-h">
+    <p class="eyebrow" data-i18n="mkK">Made in Korea</p>
+    <h2 id="mk-h" data-i18n="mkH">Made by a COSMAX group nail specialist</h2>
+    <div class="mk-grid">
+      <div class="mk-card mk-mm">
+        <b class="mk-name">MIX &amp; MATCH</b>
+        <p class="mk-sub" data-i18n="mkMmSub">Mix and Match Co., Ltd. · nail and color cosmetics manufacturer</p>
+        <ol class="mk-time">
+          <li><b>2012</b><span data-i18n="mkT1">Founded</span></li>
+          <li><b>2015</b><span data-i18n="mkT2">ISO 22716 certified</span></li>
+          <li><b>2016</b><span data-i18n="mkT3">CGMP certified by Korea's MFDS</span></li>
+          <li><b>2021</b><span data-i18n="mkT4">EVE VEGAN production certification (France)</span></li>
+        </ol>
+      </div>
+      <div class="mk-card mk-cx">
+        <p class="mk-sub" data-i18n="mkCxK">Part of the COSMAX group</p>
+        <b class="mk-big" data-i18n="mkCxH">The world's No.1 cosmetics ODM</b>
+        <div class="mk-stats">
+          <div><b data-i18n="mkS1">5,000+</b><span data-i18n="mkS1d">client brands</span></div>
+          <div><b data-i18n="mkS2">3.5 billion</b><span data-i18n="mkS2d">units a year</span></div>
         </div>
       </div>
     </div>
@@ -717,6 +791,21 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
         <p data-i18n="chk2d">Morning or before bed.</p>
       </div>
       <img src="images/hand-linen.webp" width="1400" height="1400" loading="lazy" alt="A relaxed hand resting on sunlit linen" data-i18n-alt="altCuticle">
+    </div>
+  </section>
+
+  <section class="salons wrap" aria-labelledby="sl-h">
+    <img src="images/spa-room.webp" width="1600" height="1131" loading="lazy" alt="Glow Drop on a stone side table next to a rolled towel in a calm spa room" data-i18n-alt="altSpa">
+    <div class="sl-text">
+      <p class="eyebrow" data-i18n="slK">For salons &amp; spas</p>
+      <h2 id="sl-h" data-i18n="slH">One bottle for treatment and retail</h2>
+      <ol class="sl-steps">
+        <li data-i18n="sl1">Use it as the finishing step of hand and nail services</li>
+        <li data-i18n="sl2">Show clients how to keep it up at home</li>
+        <li data-i18n="sl3">Display and sell it at the counter</li>
+        <li data-i18n="sl4">Private label for hotels and spas: logo, size and packaging</li>
+      </ol>
+      <a class="pill" href="#mail" data-mail="wholesale" data-i18n="slCta">Wholesale &amp; partnership inquiry</a>
     </div>
   </section>
 
@@ -803,12 +892,17 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       i1t:"콜드프레스 올리브 오일", i1d:"스쿠알렌과 항산화 성분이 풍부해 피부 장벽을 촉촉하게 감쌉니다.",
       i2t:"아보카도 오일", i2d:"비타민 A · D · E가 거칠고 건조한 부위를 매끄럽게 가꿉니다.",
       accHow:"사용 방법", accIngr:"성분", accDetails:"제품 정보", accScent:"향",
-      f5t:"은은한 수련 향", f5d:"여러 번 다듬어 완성한 가벼운 플로럴 향이에요.",
+      txK:"사용감 · 향", tx1t:"사용감", tx1d:"끈적임 없이 빠르게 스며들어요.", tx2t:"향", tx2d:"워터릴리에서 착안한 부드러운 플로럴 향이에요.", altTexture:"유리 스포이트에서 떨어지는 글로우 드롭 오일 한 방울",
+      mkK:"Made in Korea", mkH:"코스맥스그룹 계열 네일 전문 제조사 생산", mkMmSub:"주식회사 믹스앤매치 · 네일, 색조 전문 제조", mkT1:"설립", mkT2:"ISO 22716 인증", mkT3:"식약처 CGMP 인증", mkT4:"프랑스 이브비건(EVE VEGAN) 생산 인증",
+      mkCxK:"소속: 코스맥스그룹", mkCxH:"세계 1위 화장품 ODM", mkS1:"5,000여 곳", mkS1d:"고객사", mkS2:"35억 개", mkS2d:"연간 생산 능력",
+      slK:"네일샵 · 스파", slH:"시술에도, 판매에도 한 병으로", sl1:"핸드 · 네일 시술 마무리 단계에 사용", sl2:"고객에게 홈케어 방법 안내", sl3:"매장 진열 · 판매", sl4:"호텔 · 스파 전용 라벨 제작 상담 (로고 · 용량 · 패키지)", slCta:"도매 · 제휴 문의", altSpa:"차분한 스파룸의 돌 협탁 위, 돌돌 만 타월 옆에 놓인 글로우 드롭",
+      altHandDropper:"손톱 위로 스포이트를 기울여 오일을 바르는 손", dShelf:"미개봉 사용기한", dShelfV:"2년",
+      f5t:"부드러운 플로럴 향", f5d:"워터릴리에서 착안한 부드러운 플로럴 향이에요.",
       i3t:"호호바씨오일", i3d:"가볍고 빠르게 흡수돼 무겁게 남지 않아요.", i4t:"비타민E 유도체 (토코페릴아세테이트)", i4d:"오일이 쉽게 산화되지 않도록 돕는 항산화 성분이에요.",
       i5t:"로즈힙 · 블랙커민 · 석류 · 유차나무씨 오일", i5d:"영양감을 더하는 식물성 오일 블렌드예요.", i6t:"오렌지껍질오일", i6d:"향에 산뜻함을 더하는 시트러스 오일이에요.",
-      sc1t:"은은한 수련(워터릴리) 플로럴", sc1d:"여러 번 다듬어 완성한 깨끗하고 부드러운 플로럴 향이에요. 매일 쓰기에도, 네일 시술 마무리에도 부담 없는 가벼운 향이에요.",
+      sc1t:"워터릴리에서 착안한 향", sc1d:"여러 번 다듬어 완성한 깨끗하고 부드러운 플로럴 향이에요. 매일 쓰기에도, 네일 시술 마무리에도 부담 없는 가벼운 향이에요.",
       sc2t:"민감한 피부라면", sc2d:"향료가 들어 있어요. 피부가 민감하다면 작은 부위에 먼저 조금 발라 보고, 자극이 느껴지면 사용을 멈춰 주세요.",
-      dOrigin:"원산지", dOriginV:"대한민국", dPao:"개봉 후 사용기간", dPaoV:"12개월", dScent:"향", dScentV:"은은한 수련(워터릴리) 플로럴",
+      dOrigin:"원산지", dOriginV:"대한민국", dPao:"개봉 후 사용기간", dPaoV:"12개월", dScent:"향", dScentV:"워터릴리에서 착안한 부드러운 플로럴",
       dSize:"용량", dFor:"사용 부위", dForV:"손톱, 큐티클, 손, 팔꿈치, 무릎, 뒤꿈치",
       dMaker:"제조", dMakerV:"믹스앤매치 (코스맥스 네일 전문 계열사)",
       qty:"수량", buyNow:"바로 구매하기", addBag:"장바구니 담기",
@@ -862,13 +956,18 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       i1t:"コールドプレス オリーブオイル", i1d:"スクワランと抗酸化成分が豊富で、肌のバリアをうるおいで包みます。",
       i2t:"アボカドオイル", i2d:"ビタミンA・D・Eが、ごわつきやすい部分をなめらかに整えます。",
       accHow:"使い方", accIngr:"成分", accDetails:"製品情報", accScent:"香り",
-      f5t:"やさしい睡蓮の香り", f5d:"何度も調整を重ねた、軽やかなフローラルの香り。",
+      txK:"使い心地・香り", tx1t:"使い心地", tx1d:"べたつかず、すばやくなじみます。", tx2t:"香り", tx2d:"睡蓮から着想を得た、やわらかなフローラルの香り。", altTexture:"ガラスのスポイトから落ちるGlow Dropのオイルの一滴",
+      mkK:"Made in Korea", mkH:"コスマックスグループのネイル専門メーカーが製造", mkMmSub:"株式会社ミックス＆マッチ・ネイル、メイク専門メーカー", mkT1:"設立", mkT2:"ISO 22716 認証", mkT3:"韓国食薬処 CGMP 認証", mkT4:"フランス EVE VEGAN 生産認証",
+      mkCxK:"所属：コスマックスグループ", mkCxH:"世界No.1の化粧品ODM", mkS1:"5,000社以上", mkS1d:"顧客企業", mkS2:"35億個", mkS2d:"年間生産能力",
+      slK:"ネイルサロン・スパ", slH:"施術にも、販売にも、一本で", sl1:"ハンド・ネイル施術の仕上げに", sl2:"お客様にホームケアをご案内", sl3:"店頭での陳列・販売", sl4:"ホテル・スパ向けオリジナルラベルのご相談（ロゴ・容量・パッケージ）", slCta:"卸売・提携のお問い合わせ", altSpa:"落ち着いたスパルームの石のサイドテーブルに、巻いたタオルと並ぶGlow Drop",
+      altHandDropper:"爪の上でスポイトを傾けてオイルをのせる手", dShelf:"未開封の使用期限", dShelfV:"2年",
+      f5t:"やわらかなフローラルの香り", f5d:"睡蓮から着想を得た、やわらかなフローラルの香り。",
       i3t:"ホホバ種子油", i3d:"軽く、すばやくなじむので重さが残りません。", i4t:"ビタミンE誘導体（酢酸トコフェロール）", i4d:"オイルの酸化を防ぐ抗酸化成分です。",
       i5t:"ローズヒップ・ブラッククミン・ザクロ・ツバキ種子オイル", i5d:"うるおいを補う植物オイルのブレンド。", i6t:"オレンジ果皮油", i6d:"香りに爽やかさを添える柑橘オイル。",
       inciT:"全成分（INCI）", inciAl:"香料アレルゲン：Benzyl Salicylate, Linalool, Citronellol, Hexyl Cinnamal, Geraniol, Limonene, Alpha-Isomethyl Ionone, Hydroxycitronellal, Cinnamyl Alcohol",
-      sc1t:"やさしい睡蓮（ウォーターリリー）フローラル", sc1d:"何度も調整を重ねた、清潔感のあるやわらかなフローラル。毎日のケアにも、サロンでの施術の仕上げにも使いやすい軽やかな香りです。",
+      sc1t:"睡蓮から着想を得た香り", sc1d:"何度も調整を重ねた、清潔感のあるやわらかなフローラル。毎日のケアにも、サロンでの施術の仕上げにも使いやすい軽やかな香りです。",
       sc2t:"敏感肌の方へ", sc2d:"香料を含みます。敏感肌の方は、まず小さな範囲で少量お試しいただき、刺激を感じたら使用を中止してください。",
-      dOrigin:"原産国", dOriginV:"韓国", dPao:"開封後の使用期限", dPaoV:"12か月", dScent:"香り", dScentV:"やさしい睡蓮フローラル",
+      dOrigin:"原産国", dOriginV:"韓国", dPao:"開封後の使用期限", dPaoV:"12か月", dScent:"香り", dScentV:"睡蓮から着想を得たやわらかなフローラル",
       dSize:"容量", dFor:"使用部位", dForV:"爪、甘皮、手、ひじ、ひざ、かかと",
       dMaker:"製造", dMakerV:"Mix and Match（COSMAXのネイル専門部門）",
       qty:"数量", buyNow:"今すぐ購入", addBag:"カートに入れる",

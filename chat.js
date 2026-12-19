@@ -40,7 +40,7 @@
     { id: 'scent',
       q: { en: 'What does it smell like?', ko: '향이 어때요?', ja: 'どんな香り？' },
       k: ['scent', 'smell', 'fragrance', 'perfume', '향', '냄새', '향기', '香り', 'におい', '匂い'],
-      a: { en: 'A soft <b>water lily floral</b>, refined over several rounds of development. It is light, so it suits everyday use and the finish of a salon service.', ko: '<b>은은한 수련(워터릴리) 플로럴 향</b>이에요. 여러 번 다듬어 완성했고, 가벼워서 매일 쓰기에도, 시술 마무리에도 부담 없어요.', ja: 'やさしい<b>睡蓮（ウォーターリリー）フローラル</b>の香りです。何度も調整を重ねた軽やかな香りで、毎日のケアにもサロンの仕上げにも使いやすいです。' },
+      a: { en: 'A soft <b>floral inspired by the water lily</b>, refined over several rounds of development. It is light, so it suits everyday use and the finish of a salon service.', ko: '<b>워터릴리에서 착안한 부드러운 플로럴 향</b>이에요. 여러 번 다듬어 완성했고, 가벼워서 매일 쓰기에도, 시술 마무리에도 부담 없어요.', ja: '<b>睡蓮から着想を得た、やわらかなフローラル</b>の香りです。何度も調整を重ねた軽やかな香りで、毎日のケアにもサロンの仕上げにも使いやすいです。' },
       go: '#scent' },
     { id: 'sensitive',
       q: { en: 'Is it OK for sensitive skin?', ko: '민감한 피부도 괜찮아요?', ja: '敏感肌でも大丈夫？' },
