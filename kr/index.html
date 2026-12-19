@@ -522,7 +522,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
   addEventListener('pageshow',e=>{if(e.persisted)window.scrollTo(0,0);});}
 </script>
 <script src="../analytics.js" defer></script>
-<script src="../chat.js?v=202612063" defer></script>
+<script src="../chat.js?v=202612191" defer></script>
 </head>
 <body>
 
@@ -586,6 +586,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
           <li><b data-i18n="f2t">Sinks in fast</b><span data-i18n="f2d">Light and never greasy.</span></li>
           <li><b data-i18n="f3t">Nails to elbows</b><span data-i18n="f3d">Cuticles, hands, knees and heels, anywhere that feels dry.</span></li>
           <li><b data-i18n="f4t">Made by the COSMAX group</b><span data-i18n="f4d">By Mix and Match, its nail care specialist.</span></li>
+          <li><b data-i18n="f5t">Soft water lily scent</b><span data-i18n="f5d">A light floral, refined over several rounds of development.</span></li>
         </ul>
         <div class="qty-row">
           <span data-i18n="qty">Quantity</span>
@@ -617,11 +618,27 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
             <div class="panel-body ingr">
               <p><b data-i18n="i1t">Cold-pressed olive oil</b><span data-i18n="i1d">Rich in squalane and antioxidants to wrap the skin barrier in moisture.</span></p>
               <p><b data-i18n="i2t">Avocado oil</b><span data-i18n="i2d">With vitamins A, D and E to smooth rough, stubborn patches.</span></p>
+              <p><b data-i18n="i3t">Jojoba seed oil</b><span data-i18n="i3d">Light and quick to absorb, so the oil never feels heavy.</span></p>
+              <p><b data-i18n="i4t">Vitamin E (tocopheryl acetate)</b><span data-i18n="i4d">An antioxidant that helps protect the oils from going stale.</span></p>
+              <p><b data-i18n="i5t">Rosehip, black cumin, pomegranate and camellia seed oils</b><span data-i18n="i5d">A botanical oil blend for extra nourishment.</span></p>
+              <p><b data-i18n="i6t">Orange peel oil</b><span data-i18n="i6d">A citrus oil that adds freshness to the scent.</span></p>
+              <div class="inci" id="inci-en">
+                <b data-i18n="inciT">Full ingredients (INCI)</b>
+                <p>Olea Europaea (Olive) Fruit Oil, Persea Gratissima (Avocado) Oil, Fragrance (Parfum), Simmondsia Chinensis (Jojoba) Seed Oil, Tocopheryl Acetate, Benzyl Salicylate, Linalool, Citronellol, Hexyl Cinnamal, Citrus Aurantium Dulcis (Orange) Peel Oil, Rosa Canina Fruit Oil, Nigella Sativa Seed Oil, Punica Granatum Seed Oil, Camellia Oleifera Seed Oil, Geraniol, Limonene, Alpha-Isomethyl Ionone, Hydroxycitronellal, Cinnamyl Alcohol</p>
+                <small data-i18n="inciAl">Fragrance allergens: Benzyl Salicylate, Linalool, Citronellol, Hexyl Cinnamal, Geraniol, Limonene, Alpha-Isomethyl Ionone, Hydroxycitronellal, Cinnamyl Alcohol</small>
+              </div>
               <div class="inci" id="inci-ko" lang="ko" hidden>
                 <b>전성분</b>
                 <p>올리브열매오일, 아보카도오일, 향료, 호호바씨오일, 토코페릴아세테이트, 벤질살리실레이트, 리날룰, 시트로넬올, 헥실신남알, 오렌지껍질오일, 로즈힙열매오일, 블랙커민씨오일, 석류씨오일, 유차나무씨오일, 제라니올, 리모넨, 알파‑아이소메틸아이오논, 하이드록시시트로넬알, 신나밀알코올</p>
                 <small>향료 속 알레르기 유발 성분: 벤질살리실레이트, 리날룰, 시트로넬올, 헥실신남알, 제라니올, 리모넨, 알파‑아이소메틸아이오논, 하이드록시시트로넬알, 신나밀알코올</small>
               </div>
+            </div>
+          </details>
+          <details id="scent">
+            <summary data-i18n="accScent">Scent</summary>
+            <div class="panel-body ingr">
+              <p><b data-i18n="sc1t">Soft water lily floral</b><span data-i18n="sc1d">A clean, gentle floral refined over several rounds of development. Light enough for everyday use and for the finish of a salon service.</span></p>
+              <p><b data-i18n="sc2t">For sensitive skin</b><span data-i18n="sc2d">Contains fragrance. If your skin is sensitive, try a little on a small area first and stop if it gets irritated.</span></p>
             </div>
           </details>
           <details>
@@ -631,6 +648,9 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
                 <dt data-i18n="dSize">Size</dt><dd>15ml / 0.5 fl oz</dd>
                 <dt data-i18n="dFor">For</dt><dd data-i18n="dForV">Nails, cuticles, hands, elbows, knees, heels</dd>
                 <dt data-i18n="dMaker">Made by</dt><dd data-i18n="dMakerV">Mix and Match, the nail care division of COSMAX</dd>
+                <dt data-i18n="dOrigin">Made in</dt><dd data-i18n="dOriginV">Korea</dd>
+                <dt data-i18n="dPao">After opening</dt><dd data-i18n="dPaoV">Use within 12 months</dd>
+                <dt data-i18n="dScent">Scent</dt><dd data-i18n="dScentV">Soft water lily floral</dd>
               </dl>
             </div>
           </details>
@@ -782,7 +802,13 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       pdpSub:"네일 &amp; 바디 케어 오일 · 15ml / 0.5 fl oz",
       i1t:"콜드프레스 올리브 오일", i1d:"스쿠알렌과 항산화 성분이 풍부해 피부 장벽을 촉촉하게 감쌉니다.",
       i2t:"아보카도 오일", i2d:"비타민 A · D · E가 거칠고 건조한 부위를 매끄럽게 가꿉니다.",
-      accHow:"사용 방법", accIngr:"성분", accDetails:"제품 정보",
+      accHow:"사용 방법", accIngr:"성분", accDetails:"제품 정보", accScent:"향",
+      f5t:"은은한 수련 향", f5d:"여러 번 다듬어 완성한 가벼운 플로럴 향이에요.",
+      i3t:"호호바씨오일", i3d:"가볍고 빠르게 흡수돼 무겁게 남지 않아요.", i4t:"비타민E 유도체 (토코페릴아세테이트)", i4d:"오일이 쉽게 산화되지 않도록 돕는 항산화 성분이에요.",
+      i5t:"로즈힙 · 블랙커민 · 석류 · 유차나무씨 오일", i5d:"영양감을 더하는 식물성 오일 블렌드예요.", i6t:"오렌지껍질오일", i6d:"향에 산뜻함을 더하는 시트러스 오일이에요.",
+      sc1t:"은은한 수련(워터릴리) 플로럴", sc1d:"여러 번 다듬어 완성한 깨끗하고 부드러운 플로럴 향이에요. 매일 쓰기에도, 네일 시술 마무리에도 부담 없는 가벼운 향이에요.",
+      sc2t:"민감한 피부라면", sc2d:"향료가 들어 있어요. 피부가 민감하다면 작은 부위에 먼저 조금 발라 보고, 자극이 느껴지면 사용을 멈춰 주세요.",
+      dOrigin:"원산지", dOriginV:"대한민국", dPao:"개봉 후 사용기간", dPaoV:"12개월", dScent:"향", dScentV:"은은한 수련(워터릴리) 플로럴",
       dSize:"용량", dFor:"사용 부위", dForV:"손톱, 큐티클, 손, 팔꿈치, 무릎, 뒤꿈치",
       dMaker:"제조", dMakerV:"믹스앤매치 (코스맥스 네일 전문 계열사)",
       qty:"수량", buyNow:"바로 구매하기", addBag:"장바구니 담기",
@@ -835,7 +861,14 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
       pdpSub:"ネイル＆ボディケアオイル · 15ml / 0.5 fl oz",
       i1t:"コールドプレス オリーブオイル", i1d:"スクワランと抗酸化成分が豊富で、肌のバリアをうるおいで包みます。",
       i2t:"アボカドオイル", i2d:"ビタミンA・D・Eが、ごわつきやすい部分をなめらかに整えます。",
-      accHow:"使い方", accIngr:"成分", accDetails:"製品情報",
+      accHow:"使い方", accIngr:"成分", accDetails:"製品情報", accScent:"香り",
+      f5t:"やさしい睡蓮の香り", f5d:"何度も調整を重ねた、軽やかなフローラルの香り。",
+      i3t:"ホホバ種子油", i3d:"軽く、すばやくなじむので重さが残りません。", i4t:"ビタミンE誘導体（酢酸トコフェロール）", i4d:"オイルの酸化を防ぐ抗酸化成分です。",
+      i5t:"ローズヒップ・ブラッククミン・ザクロ・ツバキ種子オイル", i5d:"うるおいを補う植物オイルのブレンド。", i6t:"オレンジ果皮油", i6d:"香りに爽やかさを添える柑橘オイル。",
+      inciT:"全成分（INCI）", inciAl:"香料アレルゲン：Benzyl Salicylate, Linalool, Citronellol, Hexyl Cinnamal, Geraniol, Limonene, Alpha-Isomethyl Ionone, Hydroxycitronellal, Cinnamyl Alcohol",
+      sc1t:"やさしい睡蓮（ウォーターリリー）フローラル", sc1d:"何度も調整を重ねた、清潔感のあるやわらかなフローラル。毎日のケアにも、サロンでの施術の仕上げにも使いやすい軽やかな香りです。",
+      sc2t:"敏感肌の方へ", sc2d:"香料を含みます。敏感肌の方は、まず小さな範囲で少量お試しいただき、刺激を感じたら使用を中止してください。",
+      dOrigin:"原産国", dOriginV:"韓国", dPao:"開封後の使用期限", dPaoV:"12か月", dScent:"香り", dScentV:"やさしい睡蓮フローラル",
       dSize:"容量", dFor:"使用部位", dForV:"爪、甘皮、手、ひじ、ひざ、かかと",
       dMaker:"製造", dMakerV:"Mix and Match（COSMAXのネイル専門部門）",
       qty:"数量", buyNow:"今すぐ購入", addBag:"カートに入れる",
@@ -896,6 +929,7 @@ if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{window.scro
     altNodes.forEach(function(n){ var k=n.getAttribute('data-i18n-alt'); if(d[k]!=null) n.alt=d[k]; });
     document.documentElement.lang = l;
     document.getElementById('inci-ko').hidden = (l !== 'ko');
+    document.getElementById('inci-en').hidden = (l === 'ko');
     document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l ? 'true':'false'); });
     try{ localStorage.setItem('os-lang', l); }catch(e){}
     updateBuy(); filmLabel();
